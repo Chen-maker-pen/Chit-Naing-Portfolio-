@@ -1,0 +1,86 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // --- Validation Blueprints ---
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'name', 'email']) &&
+             data.keys().size() <= 10 &&
+             data.uid == request.auth.uid &&
+             data.name is string && data.name.size() <= 100 &&
+             data.email is string && data.email.size() <= 100;
+    }
+
+    function isValidTransaction(data) {
+      return data.keys().hasAll(['amount', 'category', 'date', 'type', 'userId']) &&
+             data.keys().size() <= 10 &&
+             data.amount is number &&
+             data.category is string && data.category.size() <= 50 &&
+             data.type in ['income', 'expense'] &&
+             data.userId == request.auth.uid;
+    }
+
+    // --- Rules ---
+
+    // User profiles
+    match /users/{userId} {
+      allow read: if isSignedIn(); // Allow other users to see basic profiles if needed
+      allow create: if isSignedIn() && isOwner(userId) && isValidUser(incoming());
+      allow update: if isSignedIn() && isOwner(userId) && isValidUser(incoming()) && 
+                    incoming().diff(existing()).affectedKeys().hasOnly(['name', 'bio', 'avatar']);
+    }
+
+    // Projects (Public read, admin write - for simplicity in this demo, let's say anyone signed in can "simulate" adding their own, but truly we'd lock this down)
+    match /projects/{projectId} {
+      allow read: if true;
+      allow write: if isSignedIn(); // In a real app, this would be admin-only
+    }
+
+    // Skills (Public read)
+    match /skills/{skillId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    // Experience (Public read)
+    match /experience/{expId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    // User transactions (Private to each user)
+    match /users/{userId}/transactions/{transactionId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidTransaction(incoming());
+      allow update: if isOwner(userId) && isValidTransaction(incoming()) &&
+                    incoming().diff(existing()).affectedKeys().hasOnly(['amount', 'category', 'type']);
+      allow delete: if isOwner(userId);
+    }
+  }
+}

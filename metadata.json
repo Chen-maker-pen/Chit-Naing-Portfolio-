@@ -1,0 +1,6 @@
+{
+  "name": "Chit Naing - 3D Developer Portfolio",
+  "description": "A futuristic 3D interactive portfolio for Chit Naing, a Software Engineering student at APU and DMU, featuring a 3D Smart Finance Dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

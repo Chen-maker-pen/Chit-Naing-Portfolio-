@@ -1,0 +1,93 @@
+{
+  "entities": {
+    "user": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatar": { "type": "string" }
+      },
+      "required": ["uid", "name", "email"]
+    },
+    "project": {
+      "title": "Project",
+      "description": "Portfolio project details",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "techStack": { "type": "array" },
+        "liveUrl": { "type": "string" },
+        "githubUrl": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "featured": { "type": "boolean" }
+      },
+      "required": ["title", "description", "techStack"]
+    },
+    "skill": {
+      "title": "Skill",
+      "description": "Developer skills categorized",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["Frontend", "Backend", "Database", "Tools"] },
+        "level": { "type": "number" },
+        "icon": { "type": "string" }
+      },
+      "required": ["name", "category"]
+    },
+    "experience": {
+      "title": "Experience",
+      "description": "Work or educational experience",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "organization": { "type": "string" },
+        "period": { "type": "string" },
+        "description": { "type": "string" },
+        "type": { "type": "string", "enum": ["work", "education"] }
+      },
+      "required": ["title", "organization", "period"]
+    },
+    "transaction": {
+      "title": "Transaction",
+      "description": "Mock transaction for the finance dashboard",
+      "type": "object",
+      "properties": {
+        "amount": { "type": "number" },
+        "category": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "userId": { "type": "string" }
+      },
+      "required": ["amount", "category", "date", "type", "userId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "user",
+      "description": "User profile data"
+    },
+    "/projects/{projectId}": {
+      "schema": "project",
+      "description": "Portfolio projects"
+    },
+    "/skills/{skillId}": {
+      "schema": "skill",
+      "description": "Developer skills"
+    },
+    "/experience/{expId}": {
+      "schema": "experience",
+      "description": "Education and work history"
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": "transaction",
+      "description": "Transactions for the finance simulator"
+    }
+  }
+}
