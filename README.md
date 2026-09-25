@@ -1,20 +1,11 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Chit Naing — Software Engineering Portfolio
 
-# Run and deploy your AI Studio app
+A selection of my software engineering projects, skills and experience.
 
-This contains everything you need to run your app locally.
+## About
 
-View your app in AI Studio: https://ai.studio/apps/4b652804-78d8-414d-9fe2-d81c10524a72
+I’m a software engineering student at Asia Pacific University and De Montfort University. This portfolio showcases the projects I’ve built and the technologies I’m learning.
 
-## Run Locally
+## View the portfolio
 
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+[Visit my website](PASTE_YOUR_VERCEL_URL_HERE)
