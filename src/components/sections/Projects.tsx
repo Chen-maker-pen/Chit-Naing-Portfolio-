@@ -28,149 +28,108 @@ interface Project {
   colorTheme: string;
   borderColor: string;
   shadowColor: string;
-  mockupType: "chat" | "commerce" | "cms" | "shader" | "wallet" | "converter" | "nexus";
+  mockupType: "converter" | "screenshots";
+  screenshots?: { src: string; caption: string }[];
   specs: ProjectSpec;
 }
 
 const projects: Project[] = [
   {
+    title: "MOCOF Renovation Studio",
+    description: "A business website and online design studio for an interior design and renovation company in Kuala Lumpur and the Klang Valley. Customers browse services and RM prices, estimate their budget, plan their layout in 2D/3D, and send an enquiry.",
+    detailedDescription: "MOCOF Renovation Studio combines a full business website with a browser-based design studio. Customers can browse services, starting prices in RM, completed projects and FAQs, estimate their renovation budget, plan their layout in 2D and 3D, and send an enquiry that reaches the team by WhatsApp and webhook. The frontend is plain JavaScript with no build step, and the backend uses only the Python standard library.",
+    tags: ["JAVASCRIPT", "THREE.JS", "PYTHON", "SQLITE", "SVG", "VERCEL"],
+    liveUrl: "https://mocof-renovation-studio.vercel.app",
+    githubUrl: "https://github.com/Chen-maker-pen/mocof-renovation-studio",
+    image: "R",
+    colorTheme: "text-[#f59e0b]",
+    borderColor: "group-hover:border-amber-500/40",
+    shadowColor: "shadow-[0_0_40px_rgba(245,158,11,0.15)]",
+    mockupType: "screenshots",
+    screenshots: [
+      { src: "/projects/renovation-studio/homepage.jpg", caption: "Homepage" },
+      { src: "/projects/renovation-studio/design-studio-3d.jpg", caption: "Design studio, 3D view" },
+      { src: "/projects/renovation-studio/design-studio-2d.jpg", caption: "Design studio, 2D plan" },
+      { src: "/projects/renovation-studio/estimate.jpg", caption: "Cost estimator" }
+    ],
+    specs: {
+      objective: "Give a Klang Valley renovation company one site where customers can learn about its services, price a project, sketch their space and get in touch.",
+      features: [
+        "Cost estimator with Klang Valley rates per sq ft by property type and scope",
+        "Guided floor-plan, style, furnish and review workflow in a 2D SVG editor with a Three.js 3D view",
+        "Floor-plan image upload converted into editable wall drafts for review",
+        "Enquiry form with Malaysian phone validation, PDPA consent, reference numbers and WhatsApp hand-off"
+      ],
+      challenges: "Customers need to plan real rooms in the browser, and the 2D plan and 3D model must always agree on walls, doors and windows.",
+      solutions: "Built a metre-based SVG editor whose wall openings are shared with the Three.js scene, with undo/redo, measurements and fixed furniture dimensions.",
+      outcomes: [
+        "Live on Vercel as a static site with a Python API",
+        "15 editable sample templates and 20 planning symbols ready to use",
+        "Designs can be sent straight from the studio with the enquiry"
+      ]
+    }
+  },
+  {
     title: "MOCOF AI Quotation Converter",
-    description: "An intelligent, full-stack enterprise utility engineered to instantly translate, consolidate, and convert raw Chinese supplier spreadsheets (such as Shangpin Zhaipei) into polished, client-facing English proposals calculated in Malaysian Ringgit (MYR).",
-    detailedDescription: "MOCOF AI Quotation Converter was engineered to bridge the gap between raw manufacturer sheet pricing and high-end client-facing design proposals. It automatically ingests supplier Excel records (including multi-tab Shangpin Zhaipei outputs), executes context-aware material translation using Gemini, configures dynamic Ringgit markup factors, aggregates freight overheads, and compiles professional, brand-ready proposals.",
-    tags: ["REACT", "NODE.JS", "EXPRESS", "GEMINI-API", "SPREADSHEET-PARSER", "XLSX"],
-    liveUrl: "https://chinese-quotation-converter-1-m23v.vercel.app/",
-    githubUrl: "#",
+    description: "A web app for renovation and custom-joinery teams that turns a Chinese supplier quotation (.xlsx or PDF) into a customer-ready, editable MOCOF quotation in MYR.",
+    detailedDescription: "MOCOF AI Quotation Converter reads Chinese supplier Excel or PDF quotations, detects the real customer spaces in the project, applies the matching MOCOF quotation recipe, and produces a professional customer workbook in MYR. Product descriptions are translated into English with Gemini while the source information is kept for review, and the result can be edited in a spreadsheet grid and exported as Excel or PDF.",
+    tags: ["REACT", "TYPESCRIPT", "EXPRESS", "GEMINI-API", "EXCELJS", "VERCEL"],
+    liveUrl: "https://mocof-ai-quotation-converter-2siq.vercel.app/",
+    githubUrl: "https://github.com/Chen-maker-pen/mocof-ai-quotation-converter",
     image: "M",
     colorTheme: "text-[#6366f1]",
     borderColor: "group-hover:border-indigo-500/40",
     shadowColor: "shadow-[0_0_40px_rgba(99,102,241,0.15)]",
     mockupType: "converter",
     specs: {
-      objective: "Instantly translate Multi-tab Chinese manufacturer Excel files, compute precise Malaysian Ringgit conversions with margins, and render branded, high-contrast proposal items dynamically.",
+      objective: "Turn a Chinese supplier renovation quotation into a customer-ready, editable MOCOF quotation in MYR that a manager can review and send.",
       features: [
-        "Advanced spreadsheet parser mapping complex custom supplier cells and formulas",
-        "Conforms proprietary raw Chinese abbreviations to standard English specifications via AI mapping modules",
-        "Dynamic Pricing Engine: Tweak currency quotes, local installers fee, and coefficient markups",
-        "Instant document compiling: Generate itemized bedroom, living, and kitchen specifications"
+        "Upload Chinese supplier Excel (.xlsx) or PDF quotations",
+        "Detects the quotation Area (1 to 10) by counting real rooms only, not add-on services",
+        "Spreadsheet editor (columns A to J) with cell references, formulas and in-cell editing",
+        "Plain-English manager instructions applied as audited cell changes, then export to Excel or PDF"
       ],
-      challenges: "Chinese supplier spreadsheets use highly abbreviated, custom technical terms (e.g. '18mm奥松板饰面背板') that fail basic key-value dictionaries.",
-      solutions: "Formulated a text parsing pipeline that maps raw inputs into a clean technical glossary before passing queries to a zero-shot translation model.",
+      challenges: "Long, multi-step Gemini conversions can run past the time limit of a serverless request.",
+      solutions: "Moved conversion to a background worker: the file goes to Vercel Blob, a GitHub Actions worker runs the Area recipe, and the browser polls for the finished workbook.",
       outcomes: [
-        "Eliminated over 3.5 hours of manual transcription work per incoming quotation down to 8 seconds",
-        "Successfully unified all Shangpin Zhaipei raw material inputs with 100% data integrity",
-        "Achieved fluid proposal turnaround times, leading to elevated client conversion rates"
+        "Live on Vercel",
+        "415 documented MOCOF prompt entries across Areas 1 to 10 stored and traceable in the app",
+        "Every AI cell change is marked Applied, Needs Review or Failed"
       ]
     }
   },
   {
-    title: "NEXUS AI",
-    description: "A futuristic, cinematic Career Operating System designed to completely redesign the global recruitment industry. Rather than relying on static resumes, NEXUS AI combines simulations, interactive skill visualizations, and conversational AI to connect job seekers and employers through real evidence.",
-    detailedDescription: "NEXUS AI completely redesigns the global recruitment industry. By combining interactive simulations, blind talent radar filtering, and conversational AI, it matches candidates and employers using real-time verified evidence of performance. It aggregates simulator missions, AI-interview grades (Technical: 87/100, Systems: 91/100), and spatial skill alignments into one unified, trustable Nexus Score.",
-    tags: ["REACT", "TAILWIND-CSS", "FRAMER-MOTION", "COSMIC-UI", "AI-AGENT"],
-    liveUrl: "https://hackathon-project-pi-olive.vercel.app/",
-    githubUrl: "https://github.com/Chen-maker-pen",
-    image: "N",
-    colorTheme: "text-[#a855f7]",
-    borderColor: "group-hover:border-[#a855f7]/40",
-    shadowColor: "shadow-[0_0_40px_rgba(168,85,247,0.15)]",
-    mockupType: "nexus",
-    specs: {
-      objective: "Replace traditional resume-based CVs with authentic, immersive evidence-based talent assessments.",
-      features: [
-        "Verified Career Passport (Best Hackathon Pick) yielding a single unified performance score",
-        "Blind Talent Radar extinguishing recruitment bias by masking identity metrics (name, photo, school)",
-        "Day-One Employer Challenges replicating true job work task environments (sandboxed simulations)",
-        "Futuristic AI Coach & 3D Interactive Skill Galaxy Map demonstrating proficiency via visual planets"
-      ],
-      challenges: "Evaluating technical expertise without relying on prestigious school pedigree or traditional resume text lines.",
-      solutions: "Engineered sandboxed sandbox missions grading direct case performance alongside a blind masking filtering architecture.",
-      outcomes: [
-        "Won Best Hackathon Pick with immaculate visual execution and modular AI telemetry",
-        "Drastically reduced pipeline mismatch errors down to less than 1.5% in simulated trials"
-      ]
-    }
-  },
-  {
-    title: "Codex CMS",
-    description: "Headless, markdown-first CMS for developer portfolios and blogs. Ships with a GraphQL API, role-based auth, and an editor with live MDX preview.",
-    detailedDescription: "Codex CMS addresses the manual friction associated with deploying markdown articles. It bundles a high-performance AST parser compiling MDX into visual DOM layouts directly within a sandboxed editor, making blog writing fully fluid and fully immediate for modern system architects.",
-    tags: ["FASTAPI", "GRAPHQL", "MONGODB", "REACT", "MDX"],
-    liveUrl: "#",
-    githubUrl: "#",
-    image: "C",
+    title: "LIFETIME: 100 Years",
+    description: "A Myanmar-inspired 3D life simulation for the browser. Explore Thazin Village, follow the mountain trails and travel to Mandalay while farming, trading and building to make the most of your time.",
+    detailedDescription: "LIFETIME is a Myanmar-inspired 3D life simulation that runs in the browser. Players explore Thazin Village, the West Forest and mountain trails, and travel to Mandalay by road. They keep track of their remaining time and earn kyat by farming, trading and taking on activities around the village. A shared game clock drives daylight, seasons and crop growth, and the interface includes English and Burmese labels.",
+    tags: ["TYPESCRIPT", "THREE.JS", "WEBGL", "BLENDER", "VITE", "CLOUDFLARE"],
+    liveUrl: "https://lifetime-100-years.vercel.app/",
+    githubUrl: "https://github.com/Chen-maker-pen/lifetime-100-years",
+    image: "L",
     colorTheme: "text-[#10b981]",
     borderColor: "group-hover:border-emerald-500/40",
     shadowColor: "shadow-[0_0_40px_rgba(16,185,129,0.15)]",
-    mockupType: "cms",
+    mockupType: "screenshots",
+    screenshots: [
+      { src: "/projects/lifetime/thazin-village.jpg", caption: "Third-person view of Thazin Village" },
+      { src: "/projects/lifetime/single-player.jpg", caption: "Single Player home screen" },
+      { src: "/projects/lifetime/farming-activities.jpg", caption: "Farming in the Activities Journal" },
+      { src: "/projects/lifetime/nyaung-grove.jpg", caption: "Exploring Nyaung Grove" }
+    ],
     specs: {
-      objective: "Deliver a clean, API-first CMS mapping structure to compose, index, and publish modular markdown posts asynchronously.",
+      objective: "Build a 3D life simulation set in Myanmar-inspired places that anyone can play in a browser, alone or with friends.",
       features: [
-        "Dual editor workspace displaying live visual MDX compilations",
-        "Optimized GraphQL resolvers handling fast recursive posts filtering",
-        "Token-assigned RBAC controls securing draft revisions",
-        "Comprehensive static platform trigger outputs (deployment triggers)"
+        "Explore Thazin Village, the West Forest, mountain trails and Mandalay with first-person, third-person and drone cameras",
+        "Farm rice with oxen and a plow, then harvest, mill and sell it at village and town shops",
+        "Build a house piece by piece in Guided or Free Build mode",
+        "Solo saves in the browser, plus a Friends World mode with invite codes, lobbies and nearby chat"
       ],
-      challenges: "Highly recursive GraphQL document trees led to heavy database memory consumption and slow query executions.",
-      solutions: "Introduced smart document batching loaders using FastAPI resolve filters and cached structural document references.",
+      challenges: "The same game rules need to run in the browser for solo play and later on a server for multiplayer.",
+      solutions: "Wrote every farming rule as a plain command with no Three.js or DOM code, so a multiplayer server can run the same logic, and kept each player's data apart from the shared village.",
       outcomes: [
-        "Lowered complex blog search query response times by over 65%",
-        "Reduced file sizes by relying on raw MDX blobs archived in MongoDB"
-      ]
-    }
-  },
-  {
-    title: "Aether Shader",
-    description: "Interactive procedural shader workshop. Renders real-time dynamic WebGL canvases guided by interactive math formulas and variables control.",
-    detailedDescription: "Aether Shader represents a procedural WebGL performance simulator designed for high-refresh visual media rendering. Users can tweak numeric frequency inputs, boundary speeds, and noise distortion seeds with instant visual rendering output directly driven by custom GLSL shader parameters.",
-    tags: ["WEBGL", "THREE.JS", "GLSL", "REACT", "VITE"],
-    liveUrl: "#",
-    githubUrl: "#",
-    image: "A",
-    colorTheme: "text-[#8b5cf6]",
-    borderColor: "group-hover:border-purple-500/40",
-    shadowColor: "shadow-[0_0_40px_rgba(139,92,246,0.15)]",
-    mockupType: "shader",
-    specs: {
-      objective: "Build a highly responsive GPU-driven vector field generation interface with interactive variables modulation.",
-      features: [
-        "Modular control panel adjusting warp speed, distortion levels, and noise density",
-        "Custom procedural formulas transforming coordinate spaces in real time",
-        "Live FPS tracker measuring GPU and render cycles performance",
-        "Export configurations as direct vector matrix settings strings"
-      ],
-      challenges: "Iterative heavy calculation loops on low-tier mobile processors led to frame rate dropouts below 30FPS.",
-      solutions: "Offloaded heavy matrix distortions into math vertex pipelines directly utilizing custom fragmented GPU operations.",
-      outcomes: [
-        "Maintained stable 60FPS rendering simulations across modern mobile devices",
-        "Supports over 100 parallel parameters tracking visual modifications flawlessly"
-      ]
-    }
-  },
-  {
-    title: "Smart Ledger",
-    description: "Real-time cryptographical blockchain ledger and transaction dashboard tracking blocks generation, hashing verification, and simulation logs.",
-    detailedDescription: "Smart Ledger simulates key mechanics of distributed block ledgers. It generates live mock blocks using real-time SHA-256 string calculations, maps outgoing transacting addresses, provides interactive balance checkers, and documents verification steps inside a mock terminal feed.",
-    tags: ["TYPESCRIPT", "SHA-256", "EXPRESS", "RECHARTS", "REACT"],
-    liveUrl: "#",
-    githubUrl: "#",
-    image: "S",
-    colorTheme: "text-[#f59e0b]",
-    borderColor: "group-hover:border-amber-500/40",
-    shadowColor: "shadow-[0_0_40px_rgba(245,158,11,0.15)]",
-    mockupType: "wallet",
-    specs: {
-      objective: "Provide an educational, highly visual dashboard monitoring consensus proof structures and distributed network logs.",
-      features: [
-        "SHA-256 block hash generator with live visual consensus animation",
-        "Interactive outgoing transfer panel updating mock ledger ledger states",
-        "Dynamic transaction logs terminal with cryptographic signature statuses",
-        "Visual analytics chart tracking system difficulty levels"
-      ],
-      challenges: "Simulating mining workloads sequentially blocked the single-threaded client rendering cycles periodically.",
-      solutions: "Implemented modular background computing tasks using simulated asynchronous intervals to distribute mining loads.",
-      outcomes: [
-        "Flawless real-time block generation simulation with zero visual UI lags",
-        "Interactive ledger updates in custom styled layout tables"
+        "Playable on Vercel",
+        "Multiplayer built on WebSockets with Cloudflare Workers and Durable Objects",
+        "Original 3D artwork modelled in Blender and loaded as glTF"
       ]
     }
   }
@@ -194,73 +153,37 @@ function MocofLogo() {
   );
 }
 
-function NexusLogo() {
+function RenovationLogo() {
   return (
     <svg className="w-16 h-16" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <radialGradient id="nexusGrad" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#ec4899" />
-          <stop offset="60%" stopColor="#8b5cf6" />
-          <stop offset="100%" stopColor="#06b6d4" />
-        </radialGradient>
-      </defs>
-      <circle cx="50" cy="50" r="38" stroke="url(#nexusGrad)" strokeWidth="3.5" strokeDasharray="3 3" />
-      <path d="M50 20 L50 80 M20 50 L80 50" stroke="url(#nexusGrad)" strokeWidth="2.5" strokeLinecap="round" opacity="0.6" />
-      <path d="M30 30 L70 70 M30 70 L70 30" stroke="url(#nexusGrad)" strokeWidth="1.5" strokeLinecap="round" opacity="0.4" />
-      <circle cx="50" cy="50" r="7" fill="url(#nexusGrad)" />
-    </svg>
-  );
-}
-
-function CodexLogo() {
-  return (
-    <svg className="w-16 h-16" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="codexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#10b981" />
-          <stop offset="100%" stopColor="#059669" />
-        </linearGradient>
-      </defs>
-      <path d="M32 28H22V72H32" stroke="url(#codexGrad)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M68 28H78V72H68" stroke="url(#codexGrad)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M42 40L54 50L42 60" stroke="#ffffff" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function AetherLogo() {
-  return (
-    <svg className="w-16 h-16" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="aetherGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#8b5cf6" />
-          <stop offset="100%" stopColor="#ec4899" />
-        </linearGradient>
-      </defs>
-      <circle cx="50" cy="50" r="28" stroke="url(#aetherGrad)" strokeWidth="4" />
-      <ellipse cx="50" cy="50" rx="28" ry="8" stroke="url(#aetherGrad)" strokeWidth="2.5" strokeDasharray="3 3" />
-      <ellipse cx="50" cy="50" rx="8" ry="28" stroke="url(#aetherGrad)" strokeWidth="2.5" strokeDasharray="3 3" />
-      <circle cx="50" cy="50" r="6" fill="#ffffff" />
-    </svg>
-  );
-}
-
-function LedgerLogo() {
-  return (
-    <svg className="w-16 h-16" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="ledgerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id="renoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#f59e0b" />
           <stop offset="100%" stopColor="#d97706" />
         </linearGradient>
       </defs>
-      <path d="M50 14L80 32V68L50 86L20 68V32L50 14Z" stroke="url(#ledgerGrad)" strokeWidth="4.5" strokeLinejoin="round" />
-      <path d="M50 14V50" stroke="url(#ledgerGrad)" strokeWidth="2.5" />
-      <path d="M20 32L50 50L80 32" stroke="url(#ledgerGrad)" strokeWidth="2.5" />
-      <circle cx="50" cy="14" r="4.5" fill="#ffffff" />
-      <circle cx="80" cy="32" r="4.5" fill="#f59e0b" />
-      <circle cx="20" cy="32" r="4.5" fill="#f59e0b" />
-      <circle cx="50" cy="86" r="4.5" fill="#ffffff" />
+      <path d="M18 48L50 20L82 48" stroke="url(#renoGrad)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M26 42V80H74V42" stroke="url(#renoGrad)" strokeWidth="4.5" strokeLinejoin="round" />
+      <path d="M26 62H74 M50 42V80" stroke="url(#renoGrad)" strokeWidth="2" strokeDasharray="3 3" opacity="0.6" />
+      <rect x="54" y="66" width="12" height="14" rx="1.5" fill="#ffffff" />
+      <circle cx="50" cy="20" r="4" fill="#ffffff" />
+    </svg>
+  );
+}
+
+function LifetimeLogo() {
+  return (
+    <svg className="w-16 h-16" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="lifetimeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#10b981" />
+          <stop offset="100%" stopColor="#059669" />
+        </linearGradient>
+      </defs>
+      <circle cx="66" cy="30" r="9" fill="#f59e0b" />
+      <path d="M12 74L36 42L52 60L64 48L88 74Z" stroke="url(#lifetimeGrad)" strokeWidth="5" strokeLinejoin="round" />
+      <path d="M12 84H88" stroke="url(#lifetimeGrad)" strokeWidth="4" strokeLinecap="round" />
+      <path d="M22 84V78 M34 84V78 M46 84V78 M58 84V78 M70 84V78 M82 84V78" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" opacity="0.7" />
     </svg>
   );
 }
@@ -280,17 +203,44 @@ function ProjectLogo({ image, title, customLogo }: { image: string; title: strin
   switch (image) {
     case "M":
       return <MocofLogo />;
-    case "N":
-      return <NexusLogo />;
-    case "C":
-      return <CodexLogo />;
-    case "A":
-      return <AetherLogo />;
-    case "S":
-      return <LedgerLogo />;
+    case "R":
+      return <RenovationLogo />;
+    case "L":
+      return <LifetimeLogo />;
     default:
       return <span className="text-3.5xl font-extrabold font-sans uppercase">{image}</span>;
   }
+}
+
+function ScreenshotGallery({ shots, title }: { shots: { src: string; caption: string }[]; title: string }) {
+  const [active, setActive] = useState(0);
+  const shot = shots[active];
+
+  return (
+    <div className="w-full max-w-xl flex flex-col gap-3">
+      <div className="bg-black border border-white/10 rounded-2xl overflow-hidden shadow-2xl">
+        <img
+          src={shot.src}
+          alt={`${title}: ${shot.caption}`}
+          className="w-full aspect-[16/10] object-contain bg-black"
+          loading="lazy"
+        />
+      </div>
+      <p className="text-[10px] font-mono uppercase tracking-widest text-white/40 text-center">{shot.caption}</p>
+      <div className="grid grid-cols-4 gap-2">
+        {shots.map((s, i) => (
+          <button
+            key={s.src}
+            onClick={() => setActive(i)}
+            className={`rounded-lg overflow-hidden border transition-all cursor-pointer ${i === active ? "border-primary" : "border-white/10 opacity-60 hover:opacity-100"}`}
+            aria-label={`Show ${s.caption}`}
+          >
+            <img src={s.src} alt="" className="w-full aspect-[16/10] object-cover object-top" loading="lazy" />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export default function Projects() {
@@ -357,11 +307,11 @@ export default function Projects() {
   };
 
   return (
-    <Section id="projects" title={<>Selected <span className="text-primary">work.</span></>} subtitle="03 — PROJECTS">
+    <Section id="projects" title={<>Software <span className="text-primary">projects.</span></>} subtitle="03 — PROJECTS">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8">
         <div className="max-w-2xl">
           <p className="text-white/60 text-lg leading-relaxed">
-            A mix of side projects, coursework, and experiments. Click any project to open its interactive blueprint, technical details, and a live web layout design preview.
+            Software I have designed, built and shipped. Click any project to see screenshots, technical details and a link to the live app.
           </p>
         </div>
       </div>
@@ -384,16 +334,18 @@ export default function Projects() {
                  /{String(idx + 1).padStart(2, '0')}
                </span>
                <div className="flex gap-2">
-                 <button 
+                 <a 
+                   href={project.githubUrl}
+                   target="_blank"
+                   rel="noopener noreferrer"
                    onClick={(e) => {
                      e.stopPropagation();
-                     alert("GitHub source repo access is managed securely. Contact Chit to request access.");
                    }}
                    className="w-8 h-8 rounded-lg bg-white/5 border border-white/5 flex items-center justify-center text-white/40 hover:text-white hover:bg-white/10 hover:border-white/10 transition-all cursor-pointer"
                    title="GitHub repository"
                  >
                    <Github className="w-4 h-4" />
-                 </button>
+                 </a>
                  {project.liveUrl !== "#" ? (
                    <a 
                      href={project.liveUrl}
@@ -521,7 +473,7 @@ export default function Projects() {
               <div className="w-full md:w-1/2 bg-[#060606] border-b md:border-b-0 md:border-r border-white/5 flex flex-col h-[40%] md:h-full relative overflow-hidden">
                 <div className="absolute top-6 left-6 flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-white/30 z-20 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/5">
                   <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-ping" />
-                  Live Mock Design Blueprint
+                  {selectedProject.mockupType === "screenshots" ? "Screenshots" : "Interactive Demo"}
                 </div>
 
                 {/* Decorative absolute background grid */}
@@ -531,7 +483,11 @@ export default function Projects() {
 
                 {/* Real-time interactive previews renderer */}
                 <div className="flex-1 flex items-center justify-center p-6 md:p-12 pt-16 md:pt-16">
-                  <InteractiveMockup type={selectedProject.mockupType} />
+                  {selectedProject.mockupType === "screenshots" && selectedProject.screenshots ? (
+                    <ScreenshotGallery key={selectedProject.title} shots={selectedProject.screenshots} title={selectedProject.title} />
+                  ) : (
+                    <InteractiveMockup />
+                  )}
                 </div>
               </div>
 
@@ -653,13 +609,15 @@ export default function Projects() {
                         <Play className="w-4 h-4 fill-white" /> Launch Sandbox Build
                       </button>
                     )}
-                    <button
-                      onClick={() => alert("GitHub access is restricted. Verification credentials request has been queued.")}
+                    <a
+                      href={selectedProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="border border-white/15 hover:bg-white/5 text-white underline-none text-xs font-bold uppercase tracking-widest w-16 rounded-xl flex items-center justify-center transition-all cursor-pointer hover:border-white/30"
                       title="Explore source repository"
                     >
                       <Github className="w-4 h-4" />
-                    </button>
+                    </a>
                   </div>
 
                 </div>
@@ -677,11 +635,7 @@ export default function Projects() {
  * COMPONENT: InteractiveMockup
  * Renders highly rich prototype simulations for clicked project designs.
  *****************************************************************************/
-interface InteractiveMockupProps {
-  type: "chat" | "commerce" | "cms" | "shader" | "wallet" | "converter" | "nexus";
-}
-
-function InteractiveMockup({ type }: InteractiveMockupProps) {
+function InteractiveMockup() {
   // Mockup Interactive States
   
   // 0. Converter (MOCOF) States
@@ -731,98 +685,6 @@ function InteractiveMockup({ type }: InteractiveMockupProps) {
     });
   };
 
-  // 1. Chat States
-  const [chatMessages, setChatMessages] = useState<Array<{ sender: "me" | "bot", text: string }>>([
-    { sender: "bot", text: "Welcome to Nimbus simulated channel #development." },
-    { sender: "me", text: "Optimistic syncing testing check!" },
-    { sender: "bot", text: "ACK. Sequential offset ID locked by Redis cluster." }
-  ]);
-  const [typing, setTyping] = useState(false);
-
-  const testChatInputs = [
-    "Check packet loss ratios.",
-    "Trigger massive concurrent logs load.",
-    "Verify node consensus ping."
-  ];
-
-  const handleTestChatClick = (msg: string) => {
-    if (typing) return;
-    
-    // Add User Message Instantly
-    setChatMessages(prev => [...prev, { sender: "me", text: msg }]);
-    setTyping(true);
-
-    // Simulated network callback reaction
-    setTimeout(() => {
-      setTyping(false);
-      let reply = "Automatic server acknowledge packet trace. Latency offset < 4ms.";
-      if (msg.includes("loss")) reply = "Simulated packet routing metric output: 0.00% packet drift measured.";
-      if (msg.includes("logs")) reply = "Processing 10,000 parallel requests stream. Node status: OPTIMAL.";
-      setChatMessages(prev => [...prev, { sender: "bot", text: reply }]);
-    }, 1200);
-  };
-
-  // 2. Commerce States
-  const [cartCount, setCartCount] = useState(0);
-  const [checkoutStep, setCheckoutStep] = useState<"idle" | "processing" | "success">("idle");
-  const products = [
-    { name: "Helix Dev Cloud Key", price: "$149" },
-    { name: "Prisma Proxy Token", price: "$49" }
-  ];
-
-  const triggerMockCheckout = () => {
-    if (cartCount === 0) return;
-    setCheckoutStep("processing");
-    setTimeout(() => {
-      setCheckoutStep("success");
-    }, 1800);
-  };
-
-  // 3. CMS States
-  const cmsTemplates: Record<string, string> = {
-    blog: "# Production Cloud Deployments\n\nBy composing standard asynchronous nodes under server architectures, deployment yields extremely consistent latency loops...\n\n- Zero outage\n- Global edge indexing",
-    api: "# GraphQL Resolvers Index\n\nQuery structure resolves nested parameters across MongoDB instances safely without database drifts:\n\n```graphql\nquery GetBlogPosts {\n  posts(limit: 10) {\n    title\n    rawMDXBlob\n  }\n}\n```",
-    portfolio: "# Title: Chit Naing - Architect\n\nDual degree portfolio framework integrating fully structured WebGL coordinates mapping and local persistent databases..."
-  };
-  const [cmsContent, setCmsContent] = useState(cmsTemplates.blog);
-
-  // 4. Shader States
-  const [shaderWarp, setShaderWarp] = useState(50);
-  const [shaderSpeed, setShaderSpeed] = useState(40);
-  const [shaderDensity, setShaderDensity] = useState(60);
-
-  // 5. Wallet Ledger States
-  const [ledgerBlocks, setLedgerBlocks] = useState<Array<{ index: number, nonce: number, hash: string, status: string }>>([
-    { index: 1405, nonce: 48912, hash: "0000a6f8b39c0183...", status: "VALIDATED" },
-    { index: 1406, nonce: 98112, hash: "0000bc712f86a91d...", status: "VALIDATED" }
-  ]);
-  const [ledgerInput, setLedgerInput] = useState("Transfer 0.5 ETH to APU_DMU_COLLATERAL");
-  const [mining, setMining] = useState(false);
-
-  const handleWalletMining = () => {
-    if (mining) return;
-    setMining(true);
-    setTimeout(() => {
-      setLedgerBlocks(prev => [
-        ...prev,
-        {
-          index: prev[prev.length - 1].index + 1,
-          nonce: Math.floor(Math.random() * 100000),
-          hash: "0000" + Math.random().toString(16).substring(2, 14) + "...",
-          status: "SUCCESS"
-        }
-      ]);
-      setMining(false);
-    }, 1500);
-  };
-
-  // 6. Nexus AI states
-  const [isBlindRadar, setIsBlindRadar] = useState<boolean>(false);
-  const [nexusSimulateStep, setNexusSimulateStep] = useState<"passport" | "challenge" | "coach">("passport");
-  const [challengeScore, setChallengeScore] = useState<number | null>(null);
-  const [activeChallenge, setActiveChallenge] = useState<string>("Code Debugging Simulation");
-  const [isRunningChallenge, setIsRunningChallenge] = useState<boolean>(false);
-  const [coachResponse, setCoachResponse] = useState<string>("Hello, system architect. I am your Nexus Adaptive AI Career Coach. Which professional trajectory or simulator challenge would you like to prepare for today?");
 
   return (
     <div className="w-full max-w-sm aspect-[4/5] md:aspect-auto md:h-[450px] bg-black border border-white/10 rounded-2xl overflow-hidden flex flex-col shadow-2xl relative">
@@ -839,7 +701,7 @@ function InteractiveMockup({ type }: InteractiveMockupProps) {
       </div>
 
       {/* CORE MOCKUP: CHINESE QUOTATION CONVERTER */}
-      {type === "converter" && (
+      {(
         <div className="flex-1 flex flex-col bg-[#07080d] text-left p-4 overflow-hidden relative">
           {/* Subtle slate grid background */}
           <div className="absolute inset-0 opacity-[0.03] pointer-events-none" 
@@ -1044,542 +906,6 @@ function InteractiveMockup({ type }: InteractiveMockupProps) {
           )}
         </div>
       )}
-
-      {/* CORE MOCKUP: NEXUS AI PORTAL */}
-      {type === "nexus" && (
-        <div className="flex-1 flex flex-col bg-[#030206] text-left p-4 overflow-hidden relative font-sans">
-          {/* Neon scanline accent bar */}
-          <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-500" />
-          
-          {/* Upper quick controls */}
-          <div className="flex justify-between items-center border-b border-white/5 pb-2.5 mb-3">
-            <div className="flex gap-1.5">
-              <button 
-                onClick={() => setNexusSimulateStep("passport")}
-                className={`px-2 py-1 rounded text-[8px] font-mono uppercase tracking-wider transition-colors ${nexusSimulateStep === "passport" ? "bg-purple-500/25 border border-purple-500/40 text-purple-300" : "bg-white/5 border border-white/5 text-white/40 hover:text-white"}`}
-              >
-                1. Passport
-              </button>
-              <button 
-                onClick={() => setNexusSimulateStep("challenge")}
-                className={`px-2 py-1 rounded text-[8px] font-mono uppercase tracking-wider transition-colors ${nexusSimulateStep === "challenge" ? "bg-purple-500/25 border border-purple-500/40 text-purple-300" : "bg-white/5 border border-white/5 text-white/40 hover:text-white"}`}
-              >
-                2. Challenge
-              </button>
-              <button 
-                onClick={() => setNexusSimulateStep("coach")}
-                className={`px-2 py-1 rounded text-[8px] font-mono uppercase tracking-wider transition-colors ${nexusSimulateStep === "coach" ? "bg-purple-500/25 border border-purple-500/40 text-purple-300" : "bg-white/5 border border-white/5 text-white/40 hover:text-white"}`}
-              >
-                3. AI Coach
-              </button>
-            </div>
-
-            {/* Blind Radar Switcher Button */}
-            <button 
-              onClick={() => setIsBlindRadar(!isBlindRadar)}
-              className={`px-2.5 py-1 rounded-md text-[8px] font-mono uppercase font-bold tracking-widest flex items-center gap-1 transition-all ${isBlindRadar ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 animate-pulse" : "bg-white/5 text-white/50 border border-white/5 hover:border-white/20"}`}
-            >
-              <ShieldCheck className="w-3.5 h-3.5" /> 
-              {isBlindRadar ? "Radar: Blind" : "Radar: Off"}
-            </button>
-          </div>
-
-          {/* TAB 1: VERIFIED CAREER PASSPORT */}
-          {nexusSimulateStep === "passport" && (
-            <div className="flex-1 flex flex-col justify-between overflow-hidden">
-              <div className="space-y-3.5">
-                {/* Candidate Passport Badge */}
-                <div className="bg-white/[0.01] border border-white/5 p-3 rounded-2xl flex items-center justify-between relative overflow-hidden">
-                  {/* Subtle decorative glow overlay */}
-                  <div className="absolute -right-12 -top-12 w-24 h-24 bg-purple-500/10 rounded-full blur-2xl" />
-                  
-                  <div className="flex items-center gap-3">
-                    {/* Portrait Avatar */}
-                    <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-white/10 overflow-hidden flex items-center justify-center relative">
-                      {isBlindRadar ? (
-                        <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#07050a]">
-                          <div className="w-4 h-4 rounded-full border border-dashed border-cyan-400 rotate-180 animate-spin" style={{ animationDuration: '6s' }} />
-                          <span className="text-[6px] font-mono text-cyan-400 mt-1 block">BLIND</span>
-                        </div>
-                      ) : (
-                        <div className="text-white text-xs font-bold font-mono bg-purple-500/20 w-full h-full flex items-center justify-center">
-                          CN
-                        </div>
-                      )}
-                    </div>
-
-                    <div>
-                      {/* Name tag */}
-                      <span className="text-[7.5px] font-mono text-purple-400 uppercase tracking-widest block font-bold">VERIFIED APPLICANT</span>
-                      <h4 className="text-sm font-black text-white font-mono leading-none mt-0.5">
-                        {isBlindRadar ? "CANDIDATE #9182_DELTA" : "Chit Naing"}
-                      </h4>
-                      <p className="text-[9px] font-mono text-white/40 mt-1">
-                        {isBlindRadar ? "CLASSIFIED REGIONAL UNIVERSITY" : "APU (Malaysia) + DMU (UK)"}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Overarching Nexus Score Badge */}
-                  <div className="text-right">
-                    <span className="text-[7.5px] font-mono text-white/30 uppercase block font-bold">NEXUS SCORE</span>
-                    <span className="text-2xl font-black font-mono text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">
-                      94<span className="text-xs text-white/40 font-normal">/100</span>
-                    </span>
-                  </div>
-                </div>
-
-                {/* Radar alignment detailed bars */}
-                <div className="space-y-2 bg-black/40 border border-white/5 p-3 rounded-2xl">
-                  <span className="text-[8px] font-mono text-white/30 uppercase block font-bold tracking-widest">PERFORMANCE TELEMETRY DIAGRAM:</span>
-                  
-                  <div className="space-y-1.5">
-                    {[
-                      { label: "Systems Architecture", score: 96, color: "bg-purple-500" },
-                      { label: "AI Mock Interview", score: 87, color: "bg-pink-500" },
-                      { label: "Day-One Sim Task Accuracy", score: 92, color: "bg-cyan-500" }
-                    ].map((metric, i) => (
-                      <div key={i} className="text-[9px] font-mono">
-                        <div className="flex justify-between text-white/60 mb-0.5">
-                          <span>{metric.label}</span>
-                          <span className="text-white font-bold">{metric.score}/100</span>
-                        </div>
-                        <div className="h-1 bg-white/5 rounded-full overflow-hidden">
-                          <div className={`h-full ${metric.color}`} style={{ width: `${metric.score}%` }} />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Status footer for bias metrics */}
-              <div className="bg-[#0c0a12] border border-purple-500/10 p-2.5 rounded-xl flex items-center justify-between text-[9px] font-mono mt-3">
-                <div className="flex items-center gap-1.5 text-cyan-400">
-                  <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-ping" />
-                  <span>{isBlindRadar ? "Identity Mask Overlay: ACTIVE" : "Normal Passport View"}</span>
-                </div>
-                <span className="text-white/30">100% UNBIASED MATCHING</span>
-              </div>
-            </div>
-          )}
-
-          {/* TAB 2: DAY-ONE EMPLOYER CHALLENGES */}
-          {nexusSimulateStep === "challenge" && (
-            <div className="flex-1 flex flex-col justify-between overflow-hidden">
-              <div className="space-y-3">
-                <div className="border-b border-white/5 pb-2">
-                  <span className="text-[8.5px] font-mono text-purple-400 uppercase tracking-widest block font-bold">LIVE SANDBOX STATIONS</span>
-                  <p className="text-[9px] text-white/40 mt-0.5">Select a job task simulation to measure performance:</p>
-                </div>
-
-                {/* Challenge options list */}
-                <div className="space-y-2">
-                  {[
-                    "Code Debugging Sandbox",
-                    "Database Optimization Mission",
-                    "Architectural Refactoring Quest"
-                  ].map((ch, i) => (
-                    <div 
-                      key={i}
-                      onClick={() => { if(!isRunningChallenge) { setActiveChallenge(ch); setChallengeScore(null); } }}
-                      className={`p-2.5 rounded-xl border flex items-center justify-between cursor-pointer transition-all ${activeChallenge === ch ? "bg-purple-500/5 border-purple-500/40 text-white animate-pulse" : "bg-black/30 border-white/5 text-white/50 hover:border-white/15"}`}
-                    >
-                      <div className="flex items-center gap-2 text-[11px] font-semibold">
-                        <span className="text-[9px] font-mono text-purple-400/70">0{i+1}</span>
-                        <span>{ch}</span>
-                      </div>
-                      <ArrowUpRight className={`w-3.5 h-3.5 ${activeChallenge === ch ? "text-purple-400" : "text-white/20"}`} />
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Output log console sandbox */}
-              <div className="bg-black border border-white/5 p-3 rounded-2xl space-y-2.5">
-                <div className="flex justify-between items-center text-[8px] font-mono text-white/30">
-                  <span className="uppercase">SANDBOX LOG TELEMETRY</span>
-                  <span>STATUS: {isRunningChallenge ? "COMPUTING" : challengeScore ? "EVALUATED" : "STANDBY"}</span>
-                </div>
-
-                {isRunningChallenge ? (
-                  <div className="py-2.5 flex flex-col items-center justify-center gap-2">
-                    <RefreshCw className="w-5 h-5 text-purple-400 animate-spin" />
-                    <span className="text-[9px] font-mono text-white/50 uppercase tracking-widest animate-pulse">Running unit tests...</span>
-                  </div>
-                ) : challengeScore ? (
-                  <div className="flex items-center justify-between bg-purple-500/5 p-2 rounded-lg border border-purple-500/20">
-                    <div>
-                      <span className="text-[8px] font-mono text-purple-400 tracking-wider block uppercase">TASK RESOLVED SUCCESSFULLY</span>
-                      <span className="text-xs font-bold font-sans text-white mt-0.5">{activeChallenge}</span>
-                    </div>
-                    <div className="text-right">
-                      <span className="text-[7px] font-mono text-white/35 uppercase block">ACCURACY RATE</span>
-                      <span className="text-sm font-black font-mono text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">{challengeScore}%</span>
-                    </div>
-                  </div>
-                ) : (
-                  <p className="text-[10px] font-mono text-white/40 leading-relaxed py-1.5">No active run data. Press below to boot the sandboxed challenge environment.</p>
-                )}
-
-                <button 
-                  onClick={() => {
-                    setIsRunningChallenge(true);
-                    setTimeout(() => {
-                      setIsRunningChallenge(false);
-                      setChallengeScore(Math.floor(Math.random() * 15) + 85); // 85-99
-                    }, 1800);
-                  }}
-                  disabled={isRunningChallenge}
-                  className="w-full py-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-mono uppercase font-bold text-[9px] tracking-widest rounded-lg cursor-pointer transition-colors disabled:opacity-50"
-                >
-                  {isRunningChallenge ? "Evaluating Performance..." : "BOOT SANDBOX SIMULATOR CHALLENGE"}
-                </button>
-              </div>
-            </div>
-          )}
-
-          {/* TAB 3: ADAPTIVE AI CAREER COACH */}
-          {nexusSimulateStep === "coach" && (
-            <div className="flex-1 flex flex-col justify-between overflow-hidden">
-              <div className="flex-1 flex flex-col space-y-3 overflow-hidden">
-                <div className="border-b border-white/5 pb-2 flex justify-between items-center">
-                  <div>
-                    <span className="text-[8.5px] font-mono text-purple-400 uppercase tracking-widest block font-bold">NEXUS AI MOCK COACH</span>
-                    <p className="text-[9px] text-white/45 mt-0.5">Adaptable systems interview guidance:</p>
-                  </div>
-                  <Sparkles className="w-4 h-4 text-purple-400 animate-pulse" />
-                </div>
-
-                {/* Adaptive chat message window */}
-                <div className="flex-1 bg-black/40 border border-white/5 p-3 rounded-2xl overflow-y-auto" style={{ scrollbarWidth: "none" }}>
-                  <div className="flex gap-2 text-xs">
-                    <div className="w-5 h-5 rounded-full bg-purple-500/10 border border-purple-500/20 flex flex-shrink-0 items-center justify-center text-purple-400 text-[8px] font-mono">AI</div>
-                    <div className="text-[10.5px] text-white/80 leading-relaxed font-sans font-medium">
-                      {coachResponse}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Sample interview prompts */}
-              <div className="space-y-2 mt-3.5">
-                <span className="text-[8px] font-mono text-white/30 uppercase block font-bold">CHOOSE AN INTERVIEW TOPIC TRAJECTORY:</span>
-                <div className="grid grid-cols-2 gap-2">
-                  {[
-                    "Scale System Bottlenecks",
-                    "Redesign Database Schema",
-                    "Explain Event-Driven Syncs",
-                    "Review Live Score Progress"
-                  ].map((topic, i) => (
-                    <button
-                      key={i}
-                      onClick={() => {
-                        let reply = "Your architectural logic is strong. To scale system bottlenecks, prioritize partitioning high-throughput write endpoints and caching dense read buffers using a clustered Redis node layer.";
-                        if (topic.includes("Schema")) reply = "Excellent question. Ensure fully normalized database indices on initial setups, then selectively denormalize high-frequency relational fields to avoid heavy parallel recursive query depths.";
-                        if (topic.includes("Event")) reply = "Event-driven updates ensure high resilience. We leverage isolated worker nodes consuming asynchronous action queue layers, ensuring 100% data syncing accuracy.";
-                        if (topic.includes("Score")) reply = "Absolutely! Your Nexus Score of 94/100 marks you as an exceptional talent, specifically in systems design speed and core performance tasks.";
-                        
-                        setCoachResponse("Thinking...");
-                        setTimeout(() => {
-                          setCoachResponse(reply);
-                        }, 700);
-                      }}
-                      className="text-[8.5px] text-left font-mono font-medium tracking-wide uppercase text-white/40 bg-white/5 hover:bg-purple-500/10 border border-white/5 hover:border-purple-500/30 p-2 rounded-lg py-1.5 cursor-pointer flex items-center justify-start leading-snug hover:scale-[1.02] transition-transform"
-                    >
-                      {topic}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* CORE MOCKUP: CHAT PLATFORM */}
-      {type === "chat" && (
-        <div className="flex-1 flex flex-col bg-[#050505] p-4 text-left overflow-hidden">
-          <div className="text-[10px] font-bold text-pink-500 font-mono tracking-wider mb-2 uppercase border-b border-pink-500/10 pb-2">
-            # simulated-channel-terminal
-          </div>
-          
-          {/* Scroll messages window */}
-          <div className="flex-1 space-y-3.5 overflow-y-auto mb-4 pr-1 text-xs" style={{ scrollbarWidth: "none" }}>
-            {chatMessages.map((msg, i) => (
-              <div key={i} className={`flex flex-col ${msg.sender === "me" ? "items-end" : "items-start"}`}>
-                <div className={`p-2.5 rounded-xl border max-w-[90%] ${
-                  msg.sender === "me" 
-                    ? "bg-[#111] border-white/10 text-white" 
-                    : "bg-pink-500/5 border-pink-500/15 text-pink-400"
-                }`}>
-                  {msg.text}
-                </div>
-              </div>
-            ))}
-
-            {typing && (
-              <div className="text-[9px] font-mono text-pink-400/60 animate-pulse uppercase tracking-widest">
-                Websocket server typing...
-              </div>
-            )}
-          </div>
-
-          {/* Interactive instruction guides */}
-          <div className="space-y-1.5">
-            <span className="text-[8px] font-mono text-white/30 uppercase block">CLICK TO SEND WEBSOCKET TEST:</span>
-            <div className="grid grid-cols-3 gap-2">
-              {testInputProps(testChatInputs, handleTestChatClick, typing)}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* CORE MOCKUP: COMMERCE STOREFRONT */}
-      {type === "commerce" && (
-        <div className="flex-1 flex flex-col bg-[#050505] p-4 text-left">
-          {checkoutStep === "idle" && (
-            <div className="flex-1 flex flex-col">
-              <div className="flex justify-between items-center border-b border-white/5 pb-2.5 mb-3.5">
-                <span className="text-xs font-bold text-white uppercase tracking-wider">HELIX INVENTORY INDEX</span>
-                <div className="flex items-center gap-1.5 bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2.5 py-1 rounded-md text-[10px] font-mono">
-                  <ShoppingCart className="w-3.5 h-3.5" />
-                  Cart: {cartCount} items
-                </div>
-              </div>
-
-              {/* Product catalog nodes */}
-              <div className="space-y-3 flex-1">
-                {products.map((p, i) => (
-                  <div key={i} className="bg-[#0b0b0b] border border-white/5 p-3 rounded-xl flex justify-between items-center hover:border-white/10 transition-colors">
-                    <div>
-                      <h5 className="text-xs font-bold text-white font-sans">{p.name}</h5>
-                      <span className="text-[10px] font-mono text-white/40">{p.price}</span>
-                    </div>
-                    <button 
-                      onClick={() => setCartCount(prev => prev + 1)}
-                      className="px-2.5 py-1.5 bg-blue-500 hover:bg-blue-600 rounded-lg text-[9px] uppercase font-mono font-bold text-white flex items-center gap-1 cursor-pointer"
-                    >
-                      <Plus className="w-3 h-3" /> Cart
-                    </button>
-                  </div>
-                ))}
-              </div>
-
-              {/* Action */}
-              <button
-                onClick={triggerMockCheckout}
-                disabled={cartCount === 0}
-                className="w-full mt-4 py-3 bg-blue-500 hover:bg-blue-600 disabled:bg-white/5 text-white disabled:text-white/20 rounded-xl text-xs font-mono uppercase tracking-widest font-bold cursor-pointer transition-colors"
-              >
-                Execute Checkout Concurrency Test
-              </button>
-            </div>
-          )}
-
-          {checkoutStep === "processing" && (
-            <div className="flex-1 flex flex-col items-center justify-center p-6 space-y-3">
-              <RefreshCw className="w-8 h-8 text-blue-400 animate-spin" />
-              <p className="text-[10px] font-mono text-white/40 uppercase tracking-widest">Checking concurrency stock...</p>
-              <div className="w-full max-w-[150px] bg-white/5 h-1 rounded-full overflow-hidden">
-                <div className="h-full bg-blue-500 animate-pulse w-2/3" />
-              </div>
-            </div>
-          )}
-
-          {checkoutStep === "success" && (
-            <div className="flex-1 flex flex-col items-center justify-center p-6 space-y-4 text-center">
-              <div className="w-12 h-12 rounded-full bg-green-500/10 border border-green-500/30 flex items-center justify-center text-green-400">
-                <Check className="w-6 h-6" />
-              </div>
-              <div>
-                <h4 className="text-sm font-bold text-white uppercase tracking-wider">STRIPE TRANSACTION RECORDED</h4>
-                <p className="text-[10px] font-mono text-white/40 mt-1 leading-relaxed">Concurrencylock check: OK<br />Postgres Index Update: 94ms</p>
-              </div>
-              <button
-                onClick={() => {
-                  setCartCount(0);
-                  setCheckoutStep("idle");
-                }}
-                className="px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/5 rounded-xl text-[10px] font-mono uppercase text-white cursor-pointer"
-              >
-                Reset Database Loop
-              </button>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* CORE MOCKUP: MARKDOWN CMS EDITOR */}
-      {type === "cms" && (
-        <div className="flex-1 flex flex-col bg-[#050505] p-3 text-left overflow-hidden">
-          {/* Preset templates controls */}
-          <div className="flex justify-between items-center border-b border-white/5 pb-2 mb-2">
-            <span className="text-[9px] font-mono tracking-widest text-[#10b981] font-bold uppercase">MDX COMPILED PREVIEW</span>
-            <div className="flex gap-1">
-              <button 
-                onClick={() => setCmsContent(cmsTemplates.blog)}
-                className="px-2 py-1 bg-white/5 hover:bg-white/10 rounded border border-white/5 text-[8px] font-mono uppercase text-white cursor-pointer"
-              >
-                Blog
-              </button>
-              <button 
-                onClick={() => setCmsContent(cmsTemplates.api)}
-                className="px-2 py-1 bg-white/5 hover:bg-white/10 rounded border border-white/5 text-[8px] font-mono uppercase text-white cursor-pointer"
-              >
-                GraphQL
-              </button>
-            </div>
-          </div>
-
-          <div className="flex-1 grid grid-rows-2 gap-2 overflow-hidden">
-            {/* Editor Input Area */}
-            <div className="relative">
-              <div className="absolute top-1 right-2 text-[7px] font-mono text-white/20 uppercase tracking-widest">Sandbox Editor</div>
-              <textarea 
-                className="w-full h-full bg-black border border-white/5 rounded-lg p-2.5 text-[10px] font-mono text-white/70 focus:outline-none focus:border-[#10b981]/50 resize-none"
-                value={cmsContent}
-                onChange={(e) => setCmsContent(e.target.value)}
-              />
-            </div>
-
-            {/* Compiled HTML preview layout */}
-            <div className="bg-[#080808] border border-white/5 rounded-lg p-3 overflow-y-auto" style={{ scrollbarWidth: "none" }}>
-              <div className="text-[7px] font-mono text-[#10b981]/50 uppercase tracking-widest mb-1">AST Rendered Output</div>
-              <div className="prose prose-invert text-white/80 space-y-2">
-                {cmsContent.split("\n").map((line, idx) => {
-                  if (line.startsWith("# ")) return <h4 key={idx} className="text-xs font-bold text-white border-b border-white/5 pb-1">{line.replace("# ", "")}</h4>;
-                  if (line.startsWith("## ")) return <h5 key={idx} className="text-[11px] font-bold text-white/90">{line.replace("## ", "")}</h5>;
-                  if (line.startsWith("- ")) return <li key={idx} className="text-[10px] text-white/60 list-disc ml-3">{line.replace("- ", "")}</li>;
-                  if (line.startsWith("```")) return null;
-                  if (line === "") return null;
-                  return <p key={idx} className="text-[10px] text-white/50 leading-relaxed font-sans">{line}</p>;
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* CORE MOCKUP: SHADER VARIABLES MANIPULATION */}
-      {type === "shader" && (
-        <div className="flex-1 flex flex-col bg-[#050505] p-4 text-left overflow-hidden">
-          {/* Gradient Shader Viewport simulating dynamic WebGL rendering based on state */}
-          <div 
-            className="w-full aspect-[2/1] rounded-2xl border border-white/10 overflow-hidden relative shadow-inner mb-4 flex items-center justify-center transition-all duration-700"
-            style={{
-              background: `radial-gradient(circle at ${shaderSpeed}% ${shaderWarp}%, #7c3aed, #ec4899, #060606)`,
-              filter: `contrast(${100 + shaderDensity / 2}%) saturate(${100 + shaderSpeed}%)`
-            }}
-          >
-            {/* Visual procedural noise layer */}
-            <div className="absolute inset-0 bg-[#050505] opacity-20" style={{ mixBlendMode: "difference" }} />
-            <div className="absolute bottom-1.5 right-2 font-mono text-[8px] text-white/80 uppercase tracking-widest bg-black/60 px-2 py-0.5 rounded-full border border-white/5">
-              Live Core FPS: 60.00
-            </div>
-          </div>
-
-          <div className="space-y-3 flex-1 justify-center flex flex-col">
-            <span className="text-[8px] font-mono text-white/30 uppercase block tracking-wider">Adjust Wave Settings (Variables tweak):</span>
-            
-            {/* Range controls inputs simulating dynamic WebGL vertex modification indices */}
-            <div>
-              <div className="flex justify-between text-[9px] font-mono text-white/50 mb-1">
-                <span>Distortion Frequency</span>
-                <span>{shaderWarp}Hz</span>
-              </div>
-              <input 
-                type="range" min="10" max="100" value={shaderWarp} 
-                onChange={(e) => setShaderWarp(parseInt(e.target.value))}
-                className="w-full accent-purple-500 h-1 bg-white/10 rounded-full appearance-none cursor-pointer"
-              />
-            </div>
-
-            <div>
-              <div className="flex justify-between text-[9px] font-mono text-white/50 mb-1">
-                <span>Simulation Warp Speed</span>
-                <span>{shaderSpeed}s</span>
-              </div>
-              <input 
-                type="range" min="10" max="100" value={shaderSpeed} 
-                onChange={(e) => setShaderSpeed(parseInt(e.target.value))}
-                className="w-full accent-purple-500 h-1 bg-white/10 rounded-full appearance-none cursor-pointer"
-              />
-            </div>
-
-            <div>
-              <div className="flex justify-between text-[9px] font-mono text-white/50 mb-1">
-                <span>Procedural Noise Density</span>
-                <span>{shaderDensity}px</span>
-              </div>
-              <input 
-                type="range" min="10" max="100" value={shaderDensity} 
-                onChange={(e) => setShaderDensity(parseInt(e.target.value))}
-                className="w-full accent-purple-500 h-1 bg-white/10 rounded-full appearance-none cursor-pointer"
-              />
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* CORE MOCKUP: BLOCKCHAIN WALLET LEDGER */}
-      {type === "wallet" && (
-        <div className="flex-1 flex flex-col bg-[#050505] p-4 text-left overflow-hidden">
-          <div className="flex justify-between items-center border-b border-white/5 pb-2 mb-3">
-            <span className="text-[9px] font-mono tracking-widest text-amber-500 font-bold uppercase">LEDGER_SYNCHRONIZER</span>
-            <div className="flex items-center gap-1 text-[8px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded border border-amber-500/15">
-              <Coins className="w-3 h-3" />
-              BLOCKS: {ledgerBlocks[ledgerBlocks.length - 1].index}
-            </div>
-          </div>
-
-          {/* Scrolling active console logs block representing SHA proof steps */}
-          <div className="flex-1 space-y-2.5 overflow-y-auto mb-3 pr-1 text-[9px] font-mono" style={{ scrollbarWidth: "none" }}>
-            {ledgerBlocks.map((block, i) => (
-              <div key={i} className="bg-black border border-white/5 p-2 rounded-lg flex flex-col gap-1">
-                <div className="flex justify-between items-center border-b border-white/5 pb-1">
-                  <span className="text-white/60">BLOCK #{block.index}</span>
-                  <span className="text-[#10b981]">{block.status}</span>
-                </div>
-                <div className="text-white/40 truncate">HASH: {block.hash}</div>
-                <div className="text-white/30 text-[8px]">NONCE PROOF INDEX: {block.nonce}</div>
-              </div>
-            ))}
-          </div>
-
-          <div className="space-y-2">
-            <span className="text-[8px] font-mono text-white/30 uppercase block font-bold">Compose Simulated Block Transaction Payload:</span>
-            <div className="flex gap-2">
-              <input 
-                type="text" 
-                value={ledgerInput}
-                onChange={(e) => setLedgerInput(e.target.value)}
-                className="flex-1 bg-black border border-white/10 rounded-lg px-2.5 py-1.5 text-[10px] font-mono text-white focus:outline-none focus:border-amber-500/50"
-              />
-              <button
-                onClick={handleWalletMining}
-                disabled={mining}
-                className="bg-amber-500 hover:bg-amber-600 disabled:bg-white/5 text-black disabled:text-white/20 px-3.5 py-1.5 rounded-lg text-[9px] font-mono font-bold uppercase cursor-pointer"
-              >
-                {mining ? "Mining..." : "MINT"}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
-}
-
-function testInputProps(inputs: string[], handler: (msg: string) => void, typing: boolean) {
-  return inputs.map((input, idx) => (
-    <button
-      key={idx}
-      onClick={() => handler(input)}
-      disabled={typing}
-      className="text-[8px] font-mono tracking-wider uppercase text-white/40 bg-white/5 hover:bg-pink-500/10 border border-white/5 hover:border-pink-500/30 p-2 rounded-lg py-1.5 cursor-pointer flex items-center justify-center text-center leading-tight hover:scale-102 transition-all"
-    >
-      {input.split(" ")[0]}
-    </button>
-  ));
 }
