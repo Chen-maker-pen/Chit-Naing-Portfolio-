@@ -132,6 +132,75 @@ const projects: Project[] = [
         "Original 3D artwork modelled in Blender and loaded as glTF"
       ]
     }
+  },
+  {
+    title: "Chit Reminder",
+    description: "A Flutter mobile app for Android and iOS that turns chat messages and screenshots into reminders, in Myanmar, English and Chinese. It finds the task, date and time, asks only when something is unclear, and reminds you on time.",
+    detailedDescription: "Deadlines get lost in group chats. With Chit Reminder you share a message or a screenshot and the app finds each task, its date and its time, confirms anything ambiguous such as \"03/04\" or \"9 o'clock\", and reminds you on time. It has a full interface and date understanding in English, Myanmar and Simplified Chinese, an assistant you can ask what is due, and small study-buddy groups that share progress and streaks.",
+    tags: ["FLUTTER", "DART", "ANDROID", "IOS", "FIREBASE", "ML-KIT", "GEMINI"],
+    liveUrl: "#",
+    githubUrl: "https://github.com/Chen-maker-pen/chit-reminder",
+    image: "CR",
+    colorTheme: "text-[#06b6d4]",
+    borderColor: "group-hover:border-cyan-500/40",
+    shadowColor: "shadow-[0_0_40px_rgba(6,182,212,0.15)]",
+    mockupType: "screenshots",
+    screenshots: [
+      { src: "/projects/chit-reminder/english.jpg", caption: "Today, review, Ask Chit and study buddy" },
+      { src: "/projects/chit-reminder/languages.jpg", caption: "Myanmar and Chinese" },
+      { src: "/projects/chit-reminder/recap.jpg", caption: "Reminder detail and weekly recap" }
+    ],
+    specs: {
+      objective: "Help people stop missing deadlines that are buried in group chats, in the languages they actually chat in.",
+      features: [
+        "Add reminders from a screenshot, pasted text or a chat app's Share button, with several tasks per message",
+        "Rule-based date and time parser for Myanmar, English and Chinese that asks before it guesses",
+        "Ask Chit by text or voice, plus a morning brief, check-ins, streaks and a weekly recap",
+        "Reliable alerts with per-reminder time zones, lock-screen Done and Snooze, and home-screen widgets"
+      ],
+      challenges: "Dates in chats are ambiguous: \"03/04\" can be 3 April or 4 March, and words like \"tomorrow\" depend on when the message was sent.",
+      solutions: "Wrote a parser for all three languages that reads dates relative to the day the message was sent and asks the user whenever a date or time could mean more than one thing.",
+      outcomes: [
+        "One Flutter codebase for Android and iOS",
+        "91 unit and widget tests, with flutter analyze clean",
+        "96 screenshots rendered from golden tests in three languages"
+      ]
+    }
+  },
+  {
+    title: "Chit",
+    description: "A floor-log notebook for warehouse and factory teams. Supervisors write shift handovers, incident reports, stock issues and SOPs, and the next shift finds them in one searchable place instead of on paper or in WhatsApp.",
+    detailedDescription: "Chit is a full-stack notes app for warehouse and factory teams. It detects order numbers, SKUs, bin locations and equipment inside free text and links notes to the records they mention. An AI shift briefing tells the incoming shift what to watch, written by Claude with a rule-based fallback so it always works, and supervisors can dictate notes by voice in English, Malay, Chinese and Burmese.",
+    tags: ["VUE 3", "NODE.JS", "EXPRESS", "SQLITE", "DOCKER", "CLAUDE-API", "RAILWAY"],
+    liveUrl: "https://chit-production-221e7a72.up.railway.app",
+    githubUrl: "https://github.com/Chen-maker-pen/chit",
+    image: "CH",
+    colorTheme: "text-[#f97316]",
+    borderColor: "group-hover:border-orange-500/40",
+    shadowColor: "shadow-[0_0_40px_rgba(249,115,22,0.15)]",
+    mockupType: "screenshots",
+    screenshots: [
+      { src: "/projects/chit/briefing.jpg", caption: "AI shift briefing" },
+      { src: "/projects/chit/editor.jpg", caption: "Editor with live reference detection" },
+      { src: "/projects/chit/dictate.jpg", caption: "Voice dictation" },
+      { src: "/projects/chit/light.jpg", caption: "Light theme" }
+    ],
+    specs: {
+      objective: "Replace scattered shift notes on whiteboards and in chat groups with structured, searchable records the next shift can act on.",
+      features: [
+        "Notes typed as Handover, Incident, Stock issue, SOP or General, with priority, pinning, search and filters",
+        "Detects orders, SKUs, bins and equipment (e.g. SO-10293, A-03-2) as clickable filter chips",
+        "AI shift briefing (Urgent / This shift / FYI) by Claude with a rule-based fallback",
+        "Voice dictation in English, Malay, Chinese and Burmese, plus light and dark themes"
+      ],
+      challenges: "The briefing has to work every time, even without an API key or when the AI call fails.",
+      solutions: "Claude writes the briefing as structured JSON that is cached until the notes change, and a rule-based briefing takes over whenever the AI is unavailable.",
+      outcomes: [
+        "Live demo on Railway",
+        "54 automated tests, with the CRUD suite running on both SQLite and MySQL",
+        "Validation on client and server, accessible dialogs and keyboard shortcuts"
+      ]
+    }
   }
 ];
 
@@ -188,6 +257,39 @@ function LifetimeLogo() {
   );
 }
 
+function ChitReminderLogo() {
+  return (
+    <svg className="w-16 h-16" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="chitReminderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#06b6d4" />
+          <stop offset="100%" stopColor="#3b82f6" />
+        </linearGradient>
+      </defs>
+      <path d="M18 26C18 21.6 21.6 18 26 18H64C68.4 18 72 21.6 72 26V50C72 54.4 68.4 58 64 58H38L26 68V58C21.6 58 18 54.4 18 50V26Z" stroke="url(#chitReminderGrad)" strokeWidth="5" strokeLinejoin="round" />
+      <circle cx="66" cy="66" r="18" fill="#0a0a0a" stroke="url(#chitReminderGrad)" strokeWidth="5" />
+      <path d="M66 57V66L72 70" stroke="#ffffff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ChitLogo() {
+  return (
+    <svg className="w-16 h-16" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="chitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#f59e0b" />
+          <stop offset="100%" stopColor="#f97316" />
+        </linearGradient>
+      </defs>
+      <rect x="24" y="16" width="52" height="68" rx="8" stroke="url(#chitGrad)" strokeWidth="5" />
+      <rect x="38" y="10" width="24" height="12" rx="4" fill="#0a0a0a" stroke="url(#chitGrad)" strokeWidth="4" />
+      <path d="M34 40H66 M34 52H66 M34 64H54" stroke="#ffffff" strokeWidth="4" strokeLinecap="round" opacity="0.8" />
+      <circle cx="64" cy="64" r="4" fill="#f59e0b" />
+    </svg>
+  );
+}
+
 function ProjectLogo({ image, title, customLogo }: { image: string; title: string; customLogo?: string }) {
   if (customLogo) {
     return (
@@ -207,6 +309,10 @@ function ProjectLogo({ image, title, customLogo }: { image: string; title: strin
       return <RenovationLogo />;
     case "L":
       return <LifetimeLogo />;
+    case "CR":
+      return <ChitReminderLogo />;
+    case "CH":
+      return <ChitLogo />;
     default:
       return <span className="text-3.5xl font-extrabold font-sans uppercase">{image}</span>;
   }
@@ -366,7 +472,7 @@ export default function Projects() {
                        setSelectedProject(project);
                      }}
                      className="w-8 h-8 rounded-lg bg-white/5 border border-white/5 flex items-center justify-center text-white/40 hover:text-white hover:bg-white/10 hover:border-white/10 transition-all cursor-pointer"
-                     title="Deploy live preview"
+                     title="View project details"
                    >
                      <ExternalLink className="w-4 h-4" />
                    </button>
@@ -602,12 +708,14 @@ export default function Projects() {
                         <Play className="w-4 h-4 fill-white" /> Open Production App
                       </a>
                     ) : (
-                      <button
-                        onClick={() => alert("Mock Project Preview Mode Initialized. Direct host launching is proxy secured.")}
-                        className="flex-1 bg-primary hover:bg-primary-hover text-white text-xs font-bold uppercase tracking-widest py-4 px-6 rounded-xl flex items-center justify-center gap-2.5 transition-all hover:scale-103 cursor-pointer"
+                      <a
+                        href={selectedProject.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 bg-primary hover:bg-primary-hover text-white text-xs font-bold uppercase tracking-widest py-4 px-6 rounded-xl flex items-center justify-center gap-2.5 transition-all hover:scale-103 text-center"
                       >
-                        <Play className="w-4 h-4 fill-white" /> Launch Sandbox Build
-                      </button>
+                        <Github className="w-4 h-4" /> View Source on GitHub
+                      </a>
                     )}
                     <a
                       href={selectedProject.githubUrl}
