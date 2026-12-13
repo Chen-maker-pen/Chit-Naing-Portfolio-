@@ -10,7 +10,6 @@ import Skills from "./components/sections/Skills";
 import Services from "./components/sections/Services"; // Added
 import Projects from "./components/sections/Projects";
 import Education from "./components/sections/Education";
-import FinanceDashboard from "./components/sections/FinanceDashboard";
 import Contact from "./components/sections/Contact";
 import StarsCanvas from "./components/canvas/Stars";
 import AIChatbot from "./components/layout/AIChatbot";
@@ -53,7 +52,6 @@ export default function App() {
         <About />
         <Skills />
         <Services /> {/* Added */}
-        <FinanceDashboard />
         <Projects />
         <Education />
         <Contact />
