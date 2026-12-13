@@ -1,10 +1,8 @@
-import { useState, useRef, useEffect } from "react";
 import { motion } from "motion/react";
 import { Section } from "../layout/Section";
 import { 
   GraduationCap, 
   Code, 
-  Camera, 
   Rocket, 
   Database, 
   Award, 
@@ -13,72 +11,6 @@ import {
 } from "lucide-react";
 
 const About = () => {
-  const [profileImage, setProfileImage] = useState<string>("");
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    // Attempt to load the user's uploaded portrait from localStorage
-    const savedPhoto = localStorage.getItem("profile_photo");
-    if (savedPhoto) {
-      setProfileImage(savedPhoto);
-    } else {
-      // High-quality, beautifully lit professional developer/profile headshot placeholder
-      setProfileImage("https://images.unsplash.com/photo-1607990283143-e81e7a2c93ab?auto=format&fit=crop&q=80&w=600&h=750");
-    }
-  }, []);
-
-  const handleCardClick = () => {
-    fileInputRef.current?.click();
-  };
-
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        // Create an optimal canvas to scale down and compress the photo
-        const canvas = document.createElement("canvas");
-        const MAX_WIDTH = 400;
-        const MAX_HEIGHT = 500;
-        let width = img.width;
-        let height = img.height;
-
-        if (width > height) {
-          if (width > MAX_WIDTH) {
-            height *= MAX_WIDTH / width;
-            width = MAX_WIDTH;
-          }
-        } else {
-          if (height > MAX_HEIGHT) {
-            width *= MAX_HEIGHT / height;
-            height = MAX_HEIGHT;
-          }
-        }
-
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext("2d");
-        if (ctx) {
-          ctx.drawImage(img, 0, 0, width, height);
-          const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
-          try {
-            localStorage.setItem("profile_photo", dataUrl);
-            setProfileImage(dataUrl);
-          } catch (storageError) {
-            console.error("Local storage allocation failed", storageError);
-            const baseResult = reader.result as string;
-            setProfileImage(baseResult);
-          }
-        }
-      };
-      img.src = reader.result as string;
-    };
-    reader.readAsDataURL(file);
-  };
-
   const cards = [
     {
       icon: <GraduationCap className="w-5 h-5 text-primary" />,
@@ -165,48 +97,25 @@ const About = () => {
             viewport={{ once: true }}
             className="w-full max-w-[340px] aspect-[4/5] relative"
           >
-             {/* Hidden file input */}
-             <input 
-               type="file"
-               ref={fileInputRef}
-               onChange={handleImageChange}
-               accept="image/*"
-               className="hidden"
-             />
-
              {/* Profile Frame with beautiful glowing ring accents */}
              <div className="absolute inset-x-0 bottom-0 top-0 border border-primary/30 rounded-2xl rotate-3 scale-[1.03] z-0 animate-pulse duration-1000" />
              <div className="absolute inset-x-0 bottom-0 top-0 border border-secondary/30 rounded-2xl -rotate-3 scale-[1.03] z-0 animate-pulse duration-[2000ms]" />
              
              <div 
-               onClick={handleCardClick}
-               className="relative h-full w-full bg-[#05060b] rounded-2xl overflow-hidden border border-white/10 z-10 group cursor-pointer hover:border-primary/40 transition-colors"
+               className="relative h-full w-full bg-[#05060b] rounded-2xl overflow-hidden border border-white/10 z-10 group hover:border-primary/40 transition-colors"
              >
-                {profileImage && (
-                  <img 
-                    src={profileImage} 
-                    alt="Chit Naing" 
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700"
-                  />
-                )}
+                <img 
+                  src="/profile/chit-naing.jpg" 
+                  alt="Chit Naing" 
+                  width={680}
+                  height={850}
+                  draggable={false}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700 select-none"
+                />
                 
-                {/* Custom Overlay for drag/upload feedback */}
+                {/* Bottom fade overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#020205] via-black/15 to-transparent opacity-80" />
                 
-                {/* Upload call to action */}
-                <div className="absolute inset-0 bg-primary/20 backdrop-blur-[2px] flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <div className="w-12 h-12 rounded-full bg-black/60 border border-white/20 flex items-center justify-center text-white mb-2 shadow-lg">
-                    <Camera className="w-5 h-5 animate-pulse" />
-                  </div>
-                  <span className="text-xs font-mono font-bold text-white uppercase tracking-wider">
-                    Click to upload photo
-                  </span>
-                  <span className="text-[9px] font-mono text-white/50 lowercase mt-0.5">
-                    (your exact headshot)
-                  </span>
-                </div>
-
                 {/* Tech overlays */}
                 <div className="absolute top-4 right-4 flex gap-1 z-20">
                    {[1,2,3].map(i => <div key={i} className="w-1 h-4 bg-primary/40 rounded-full" />)}
