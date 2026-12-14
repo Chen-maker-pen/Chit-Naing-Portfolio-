@@ -201,6 +201,41 @@ const projects: Project[] = [
         "Validation on client and server, accessible dialogs and keyboard shortcuts"
       ]
     }
+  },
+  {
+    title: "Ho-Ren-So Daily Report",
+    description: "A CakePHP 5 web app where interns post a daily Ho-Ren-So entry (報告 Report, 連絡 Update, 相談 Consult) and mentors review it, approve it or send it back with comments. English and Japanese UI.",
+    detailedDescription: "Ho-Ren-So Daily Report (報連相 日報システム) brings the Japanese workplace habit of Hōkoku, Renraku and Sōdan to a team's daily reports. Interns write one report a day with what they did, facts the team should know and problems they need advice on. Their mentor approves it or sends it back for revision, marks consults as resolved, and discusses it in comments. Admins, mentors and interns each get their own dashboard, and the whole interface is available in English and Japanese.",
+    tags: ["PHP 8", "CAKEPHP 5", "MYSQL 8", "BOOTSTRAP 5", "PHPUNIT", "PHPSTAN", "GITHUB-ACTIONS", "DOCKER"],
+    liveUrl: "https://horenso-daily-report.onrender.com",
+    githubUrl: "https://github.com/Chen-maker-pen/horenso-daily-report",
+    image: "HR",
+    colorTheme: "text-[#3b82f6]",
+    borderColor: "group-hover:border-blue-500/40",
+    shadowColor: "shadow-[0_0_40px_rgba(59,130,246,0.15)]",
+    mockupType: "screenshots",
+    screenshots: [
+      { src: "/projects/horenso/review.jpg", caption: "Mentor review of a daily report" },
+      { src: "/projects/horenso/reports.jpg", caption: "Daily reports with filters and status" },
+      { src: "/projects/horenso/intern-dashboard.jpg", caption: "Intern dashboard" },
+      { src: "/projects/horenso/mentor-dashboard-ja.jpg", caption: "Mentor dashboard in Japanese" }
+    ],
+    specs: {
+      objective: "Give interns and mentors one place for daily Ho-Ren-So reports, so progress, team updates and requests for help are written down and reviewed every day.",
+      features: [
+        "Daily report with 報告 report, 連絡 update and 相談 consult (with priority), hours, condition score and tomorrow's plan",
+        "Draft, submit, approve or send back for revision, with reviewed reports locked from editing",
+        "Role-based dashboards for admins, mentors and interns, including open consults and low-condition alerts",
+        "Full English and Japanese UI, chosen per user, per session or from the browser"
+      ],
+      challenges: "Three roles see and change different things, and a single forgotten permission check could expose another intern's reports.",
+      solutions: "Used one policy class per resource and made every controller action call authorize(), so a missing check fails loudly. Review actions run in a service inside one database transaction.",
+      outcomes: [
+        "Live demo on Render with demo accounts for every role",
+        "GitHub Actions CI tests every change on SQLite and MySQL 8",
+        "PHPStan level 8 and the CakePHP coding standard enforced, built step by step in 8 pull requests"
+      ]
+    }
   }
 ];
 
@@ -290,6 +325,23 @@ function ChitLogo() {
   );
 }
 
+function HorensoLogo() {
+  return (
+    <svg className="w-16 h-16" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="horensoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#3b82f6" />
+          <stop offset="100%" stopColor="#6366f1" />
+        </linearGradient>
+      </defs>
+      <rect x="20" y="14" width="60" height="72" rx="8" stroke="url(#horensoGrad)" strokeWidth="5" />
+      <rect x="30" y="28" width="40" height="10" rx="3" fill="#3b82f6" />
+      <rect x="30" y="45" width="40" height="10" rx="3" fill="#10b981" />
+      <rect x="30" y="62" width="40" height="10" rx="3" fill="#f59e0b" />
+    </svg>
+  );
+}
+
 function ProjectLogo({ image, title, customLogo }: { image: string; title: string; customLogo?: string }) {
   if (customLogo) {
     return (
@@ -313,6 +365,8 @@ function ProjectLogo({ image, title, customLogo }: { image: string; title: strin
       return <ChitReminderLogo />;
     case "CH":
       return <ChitLogo />;
+    case "HR":
+      return <HorensoLogo />;
     default:
       return <span className="text-3.5xl font-extrabold font-sans uppercase">{image}</span>;
   }
