@@ -24,7 +24,7 @@ interface Project {
   tags: string[];
   liveUrl: string;
   githubUrl: string;
-  image: string;
+  logo: string;
   colorTheme: string;
   borderColor: string;
   shadowColor: string;
@@ -41,7 +41,7 @@ const projects: Project[] = [
     tags: ["JAVASCRIPT", "THREE.JS", "PYTHON", "SQLITE", "SVG", "VERCEL"],
     liveUrl: "https://mocof-renovation-studio.vercel.app",
     githubUrl: "https://github.com/Chen-maker-pen/mocof-renovation-studio",
-    image: "R",
+    logo: "/logos/renovation-studio.jpg",
     colorTheme: "text-[#f59e0b]",
     borderColor: "group-hover:border-amber-500/40",
     shadowColor: "shadow-[0_0_40px_rgba(245,158,11,0.15)]",
@@ -76,7 +76,7 @@ const projects: Project[] = [
     tags: ["REACT", "TYPESCRIPT", "EXPRESS", "GEMINI-API", "EXCELJS", "VERCEL"],
     liveUrl: "https://mocof-ai-quotation-converter-2siq.vercel.app/",
     githubUrl: "https://github.com/Chen-maker-pen/mocof-ai-quotation-converter",
-    image: "M",
+    logo: "/logos/quotation-converter.jpg",
     colorTheme: "text-[#6366f1]",
     borderColor: "group-hover:border-indigo-500/40",
     shadowColor: "shadow-[0_0_40px_rgba(99,102,241,0.15)]",
@@ -105,7 +105,7 @@ const projects: Project[] = [
     tags: ["TYPESCRIPT", "THREE.JS", "WEBGL", "BLENDER", "VITE", "CLOUDFLARE"],
     liveUrl: "https://lifetime-100-years.vercel.app/",
     githubUrl: "https://github.com/Chen-maker-pen/lifetime-100-years",
-    image: "L",
+    logo: "/logos/lifetime.jpg",
     colorTheme: "text-[#10b981]",
     borderColor: "group-hover:border-emerald-500/40",
     shadowColor: "shadow-[0_0_40px_rgba(16,185,129,0.15)]",
@@ -134,13 +134,13 @@ const projects: Project[] = [
     }
   },
   {
-    title: "Chit Reminder",
+    title: "Chit-Chat Reminder",
     description: "A Flutter mobile app for Android and iOS that turns chat messages and screenshots into reminders, in Myanmar, English and Chinese. It finds the task, date and time, asks only when something is unclear, and reminds you on time.",
     detailedDescription: "Deadlines get lost in group chats. With Chit Reminder you share a message or a screenshot and the app finds each task, its date and its time, confirms anything ambiguous such as \"03/04\" or \"9 o'clock\", and reminds you on time. It has a full interface and date understanding in English, Myanmar and Simplified Chinese, an assistant you can ask what is due, and small study-buddy groups that share progress and streaks.",
     tags: ["FLUTTER", "DART", "ANDROID", "IOS", "FIREBASE", "ML-KIT", "GEMINI"],
     liveUrl: "#",
     githubUrl: "https://github.com/Chen-maker-pen/chit-reminder",
-    image: "CR",
+    logo: "/logos/chit-chat-reminder.jpg",
     colorTheme: "text-[#06b6d4]",
     borderColor: "group-hover:border-cyan-500/40",
     shadowColor: "shadow-[0_0_40px_rgba(6,182,212,0.15)]",
@@ -168,13 +168,13 @@ const projects: Project[] = [
     }
   },
   {
-    title: "Chit",
+    title: "Chit Floor-Log",
     description: "A floor-log notebook for warehouse and factory teams. Supervisors write shift handovers, incident reports, stock issues and SOPs, and the next shift finds them in one searchable place instead of on paper or in WhatsApp.",
     detailedDescription: "Chit is a full-stack notes app for warehouse and factory teams. It detects order numbers, SKUs, bin locations and equipment inside free text and links notes to the records they mention. An AI shift briefing tells the incoming shift what to watch, written by Claude with a rule-based fallback so it always works, and supervisors can dictate notes by voice in English, Malay, Chinese and Burmese.",
     tags: ["VUE 3", "NODE.JS", "EXPRESS", "SQLITE", "DOCKER", "CLAUDE-API", "RAILWAY"],
     liveUrl: "https://chit-production-221e7a72.up.railway.app",
     githubUrl: "https://github.com/Chen-maker-pen/chit",
-    image: "CH",
+    logo: "/logos/chit-floor-log.jpg",
     colorTheme: "text-[#f97316]",
     borderColor: "group-hover:border-orange-500/40",
     shadowColor: "shadow-[0_0_40px_rgba(249,115,22,0.15)]",
@@ -209,7 +209,7 @@ const projects: Project[] = [
     tags: ["PHP 8", "CAKEPHP 5", "MYSQL 8", "BOOTSTRAP 5", "PHPUNIT", "PHPSTAN", "GITHUB-ACTIONS", "DOCKER"],
     liveUrl: "https://horenso-daily-report.onrender.com",
     githubUrl: "https://github.com/Chen-maker-pen/horenso-daily-report",
-    image: "HR",
+    logo: "/logos/horenso.jpg",
     colorTheme: "text-[#3b82f6]",
     borderColor: "group-hover:border-blue-500/40",
     shadowColor: "shadow-[0_0_40px_rgba(59,130,246,0.15)]",
@@ -238,139 +238,6 @@ const projects: Project[] = [
     }
   }
 ];
-
-function MocofLogo() {
-  return (
-    <svg className="w-16 h-16" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="mocofGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#6366f1" />
-          <stop offset="50%" stopColor="#8b5cf6" />
-          <stop offset="100%" stopColor="#f59e0b" />
-        </linearGradient>
-      </defs>
-      <rect x="10" y="10" width="80" height="80" rx="18" stroke="url(#mocofGrad)" strokeWidth="3" strokeDasharray="4 4" className="opacity-40" />
-      <path d="M25 68V32L50 54L75 32V68" stroke="url(#mocofGrad)" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="50" cy="54" r="4.5" fill="#f59e0b" />
-      <path d="M35 32H65" stroke="url(#mocofGrad)" strokeWidth="2.5" strokeLinecap="round" className="opacity-50" />
-    </svg>
-  );
-}
-
-function RenovationLogo() {
-  return (
-    <svg className="w-16 h-16" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="renoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#f59e0b" />
-          <stop offset="100%" stopColor="#d97706" />
-        </linearGradient>
-      </defs>
-      <path d="M18 48L50 20L82 48" stroke="url(#renoGrad)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M26 42V80H74V42" stroke="url(#renoGrad)" strokeWidth="4.5" strokeLinejoin="round" />
-      <path d="M26 62H74 M50 42V80" stroke="url(#renoGrad)" strokeWidth="2" strokeDasharray="3 3" opacity="0.6" />
-      <rect x="54" y="66" width="12" height="14" rx="1.5" fill="#ffffff" />
-      <circle cx="50" cy="20" r="4" fill="#ffffff" />
-    </svg>
-  );
-}
-
-function LifetimeLogo() {
-  return (
-    <svg className="w-16 h-16" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="lifetimeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#10b981" />
-          <stop offset="100%" stopColor="#059669" />
-        </linearGradient>
-      </defs>
-      <circle cx="66" cy="30" r="9" fill="#f59e0b" />
-      <path d="M12 74L36 42L52 60L64 48L88 74Z" stroke="url(#lifetimeGrad)" strokeWidth="5" strokeLinejoin="round" />
-      <path d="M12 84H88" stroke="url(#lifetimeGrad)" strokeWidth="4" strokeLinecap="round" />
-      <path d="M22 84V78 M34 84V78 M46 84V78 M58 84V78 M70 84V78 M82 84V78" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" opacity="0.7" />
-    </svg>
-  );
-}
-
-function ChitReminderLogo() {
-  return (
-    <svg className="w-16 h-16" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="chitReminderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#06b6d4" />
-          <stop offset="100%" stopColor="#3b82f6" />
-        </linearGradient>
-      </defs>
-      <path d="M18 26C18 21.6 21.6 18 26 18H64C68.4 18 72 21.6 72 26V50C72 54.4 68.4 58 64 58H38L26 68V58C21.6 58 18 54.4 18 50V26Z" stroke="url(#chitReminderGrad)" strokeWidth="5" strokeLinejoin="round" />
-      <circle cx="66" cy="66" r="18" fill="#0a0a0a" stroke="url(#chitReminderGrad)" strokeWidth="5" />
-      <path d="M66 57V66L72 70" stroke="#ffffff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function ChitLogo() {
-  return (
-    <svg className="w-16 h-16" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="chitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#f59e0b" />
-          <stop offset="100%" stopColor="#f97316" />
-        </linearGradient>
-      </defs>
-      <rect x="24" y="16" width="52" height="68" rx="8" stroke="url(#chitGrad)" strokeWidth="5" />
-      <rect x="38" y="10" width="24" height="12" rx="4" fill="#0a0a0a" stroke="url(#chitGrad)" strokeWidth="4" />
-      <path d="M34 40H66 M34 52H66 M34 64H54" stroke="#ffffff" strokeWidth="4" strokeLinecap="round" opacity="0.8" />
-      <circle cx="64" cy="64" r="4" fill="#f59e0b" />
-    </svg>
-  );
-}
-
-function HorensoLogo() {
-  return (
-    <svg className="w-16 h-16" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="horensoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#3b82f6" />
-          <stop offset="100%" stopColor="#6366f1" />
-        </linearGradient>
-      </defs>
-      <rect x="20" y="14" width="60" height="72" rx="8" stroke="url(#horensoGrad)" strokeWidth="5" />
-      <rect x="30" y="28" width="40" height="10" rx="3" fill="#3b82f6" />
-      <rect x="30" y="45" width="40" height="10" rx="3" fill="#10b981" />
-      <rect x="30" y="62" width="40" height="10" rx="3" fill="#f59e0b" />
-    </svg>
-  );
-}
-
-function ProjectLogo({ image, title, customLogo }: { image: string; title: string; customLogo?: string }) {
-  if (customLogo) {
-    return (
-      <img 
-        src={customLogo} 
-        alt={`${title} logo`} 
-        className="w-[84%] h-[84%] object-contain rounded-[1.75rem]"
-        referrerPolicy="no-referrer"
-      />
-    );
-  }
-
-  switch (image) {
-    case "M":
-      return <MocofLogo />;
-    case "R":
-      return <RenovationLogo />;
-    case "L":
-      return <LifetimeLogo />;
-    case "CR":
-      return <ChitReminderLogo />;
-    case "CH":
-      return <ChitLogo />;
-    case "HR":
-      return <HorensoLogo />;
-    default:
-      return <span className="text-3.5xl font-extrabold font-sans uppercase">{image}</span>;
-  }
-}
 
 function ScreenshotGallery({ shots, title }: { shots: { src: string; caption: string }[]; title: string }) {
   const [active, setActive] = useState(0);
@@ -405,67 +272,6 @@ function ScreenshotGallery({ shots, title }: { shots: { src: string; caption: st
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [customLogos, setCustomLogos] = useState<Record<string, string>>({});
-
-  useEffect(() => {
-    const loadedLogos: Record<string, string> = {};
-    projects.forEach((proj) => {
-      const saved = localStorage.getItem(`project_logo_${proj.title}`);
-      if (saved) {
-        loadedLogos[proj.title] = saved;
-      }
-    });
-    setCustomLogos(loadedLogos);
-  }, []);
-
-  const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>, projectTitle: string) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      const img = new Image();
-      img.onload = () => {
-        // Create an optimal canvas to scale down and compress the photo
-        const canvas = document.createElement("canvas");
-        const MAX_WIDTH = 256;
-        const MAX_HEIGHT = 256;
-        let width = img.width;
-        let height = img.height;
-
-        if (width > height) {
-          if (width > MAX_WIDTH) {
-            height *= MAX_WIDTH / width;
-            width = MAX_WIDTH;
-          }
-        } else {
-          if (height > MAX_HEIGHT) {
-            width *= MAX_HEIGHT / height;
-            height = MAX_HEIGHT;
-          }
-        }
-
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext("2d");
-        if (ctx) {
-          ctx.drawImage(img, 0, 0, width, height);
-          const dataUrl = canvas.toDataURL("image/png");
-          try {
-            localStorage.setItem(`project_logo_${projectTitle}`, dataUrl);
-            setCustomLogos(prev => ({ ...prev, [projectTitle]: dataUrl }));
-          } catch (storageError) {
-            console.error("Local storage allocation failed", storageError);
-            const baseResult = reader.result as string;
-            setCustomLogos(prev => ({ ...prev, [projectTitle]: baseResult }));
-          }
-        }
-      };
-      img.src = reader.result as string;
-    };
-    reader.readAsDataURL(file);
-  };
-
   return (
     <Section id="projects" title={<>Software <span className="text-primary">projects.</span></>} subtitle="03 — PROJECTS">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8">
@@ -534,38 +340,24 @@ export default function Projects() {
                </div>
             </div>
 
-            {/* Central Initial Visual Logo */}
+            {/* Project logo (static file in public/logos) */}
             <div className="flex-1 flex items-center justify-center py-10 relative">
                <div className="absolute inset-0 opacity-[0.03] pointer-events-none" 
                     style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '24px 24px' }} 
                />
                
-               {/* Hidden File Input for Logo */}
-               <input 
-                 type="file"
-                 id={`project-logo-input-${idx}`}
-                 className="hidden"
-                 accept="image/*"
-                 onChange={(e) => handleLogoUpload(e, project.title)}
-               />
-
                <div 
-                 onClick={(e) => {
-                   e.stopPropagation();
-                   document.getElementById(`project-logo-input-${idx}`)?.click();
-                 }}
-                 className={`w-32 h-32 bg-white/5 rounded-[2.5rem] border border-white/10 flex items-center justify-center ${project.colorTheme} shadow-sm ${project.shadowColor} group-hover:scale-110 group-hover:border-white/20 transition-all duration-500 relative overflow-hidden`}
-                 title="Click to upload custom logo image for this project"
+                 className={`w-[85%] aspect-[3/2] rounded-2xl border border-white/10 ${project.shadowColor} group-hover:scale-105 group-hover:border-white/20 transition-all duration-500 relative overflow-hidden`}
                >
-                 <ProjectLogo image={project.image} title={project.title} customLogo={customLogos[project.title]} />
-                 
-                 {/* Neon custom hover upload action overlay */}
-                 <div className="absolute inset-0 bg-[#07050a]/80 backdrop-blur-[2px] flex flex-col items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300">
-                   <Upload className="w-5 h-5 text-white animate-bounce" />
-                   <span className="text-[8px] font-mono font-black text-white mt-1 tracking-wider uppercase">
-                     Upload Logo
-                   </span>
-                 </div>
+                 <img
+                   src={project.logo}
+                   alt={`${project.title} logo`}
+                   width={768}
+                   height={512}
+                   loading="lazy"
+                   draggable={false}
+                   className="w-full h-full object-cover select-none"
+                 />
                </div>
             </div>
 
