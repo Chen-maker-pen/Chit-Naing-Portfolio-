@@ -32,9 +32,7 @@ const Navbar = () => {
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
         <a href="#" className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-[#7c3aed] rounded-xl flex items-center justify-center p-1.5">
-             <img src="/logos/cn-mark-white.png" alt="CN logo" width={28} height={28} draggable={false} className="w-full h-full object-contain select-none" />
-          </div>
+          <img src="/logos/cn-mark-white.png" alt="CN logo" width={40} height={40} draggable={false} className="w-10 h-10 object-contain select-none" />
           <span className="text-xl font-bold tracking-tight text-white">chit.naing</span>
         </a>
 
