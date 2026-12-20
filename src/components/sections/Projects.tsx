@@ -41,7 +41,7 @@ const projects: Project[] = [
     tags: ["JAVASCRIPT", "THREE.JS", "PYTHON", "SQLITE", "SVG", "VERCEL"],
     liveUrl: "https://mocof-renovation-studio.vercel.app",
     githubUrl: "https://github.com/Chen-maker-pen/mocof-renovation-studio",
-    logo: "/logos/renovation-studio.jpg",
+    logo: "/logos/renovation-studio.webp",
     colorTheme: "text-[#f59e0b]",
     borderColor: "group-hover:border-amber-500/40",
     shadowColor: "shadow-[0_0_40px_rgba(245,158,11,0.15)]",
@@ -76,7 +76,7 @@ const projects: Project[] = [
     tags: ["REACT", "TYPESCRIPT", "EXPRESS", "GEMINI-API", "EXCELJS", "VERCEL"],
     liveUrl: "https://mocof-ai-quotation-converter-2siq.vercel.app/",
     githubUrl: "https://github.com/Chen-maker-pen/mocof-ai-quotation-converter",
-    logo: "/logos/quotation-converter.jpg",
+    logo: "/logos/quotation-converter.webp",
     colorTheme: "text-[#6366f1]",
     borderColor: "group-hover:border-indigo-500/40",
     shadowColor: "shadow-[0_0_40px_rgba(99,102,241,0.15)]",
@@ -105,7 +105,7 @@ const projects: Project[] = [
     tags: ["TYPESCRIPT", "THREE.JS", "WEBGL", "BLENDER", "VITE", "CLOUDFLARE"],
     liveUrl: "https://lifetime-100-years.vercel.app/",
     githubUrl: "https://github.com/Chen-maker-pen/lifetime-100-years",
-    logo: "/logos/lifetime.jpg",
+    logo: "/logos/lifetime.webp",
     colorTheme: "text-[#10b981]",
     borderColor: "group-hover:border-emerald-500/40",
     shadowColor: "shadow-[0_0_40px_rgba(16,185,129,0.15)]",
@@ -140,7 +140,7 @@ const projects: Project[] = [
     tags: ["FLUTTER", "DART", "ANDROID", "IOS", "FIREBASE", "ML-KIT", "GEMINI"],
     liveUrl: "#",
     githubUrl: "https://github.com/Chen-maker-pen/chit-reminder",
-    logo: "/logos/chit-chat-reminder.jpg",
+    logo: "/logos/chit-chat-reminder.webp",
     colorTheme: "text-[#06b6d4]",
     borderColor: "group-hover:border-cyan-500/40",
     shadowColor: "shadow-[0_0_40px_rgba(6,182,212,0.15)]",
@@ -174,7 +174,7 @@ const projects: Project[] = [
     tags: ["VUE 3", "NODE.JS", "EXPRESS", "SQLITE", "DOCKER", "CLAUDE-API", "RAILWAY"],
     liveUrl: "https://chit-production-221e7a72.up.railway.app",
     githubUrl: "https://github.com/Chen-maker-pen/chit",
-    logo: "/logos/chit-floor-log.jpg",
+    logo: "/logos/chit-floor-log.webp",
     colorTheme: "text-[#f97316]",
     borderColor: "group-hover:border-orange-500/40",
     shadowColor: "shadow-[0_0_40px_rgba(249,115,22,0.15)]",
@@ -209,7 +209,7 @@ const projects: Project[] = [
     tags: ["PHP 8", "CAKEPHP 5", "MYSQL 8", "BOOTSTRAP 5", "PHPUNIT", "PHPSTAN", "GITHUB-ACTIONS", "DOCKER"],
     liveUrl: "https://horenso-daily-report.onrender.com",
     githubUrl: "https://github.com/Chen-maker-pen/horenso-daily-report",
-    logo: "/logos/horenso.jpg",
+    logo: "/logos/horenso.webp",
     colorTheme: "text-[#3b82f6]",
     borderColor: "group-hover:border-blue-500/40",
     shadowColor: "shadow-[0_0_40px_rgba(59,130,246,0.15)]",
@@ -347,16 +347,16 @@ export default function Projects() {
                />
                
                <div 
-                 className={`w-[85%] aspect-[3/2] rounded-2xl border border-white/10 ${project.shadowColor} group-hover:scale-105 group-hover:border-white/20 transition-all duration-500 relative overflow-hidden`}
+                 className="w-[85%] aspect-[3/2] rounded-2xl border border-white/[0.08] bg-[#0d0f15] bg-[radial-gradient(ellipse_at_50%_40%,rgba(255,255,255,0.07),transparent_70%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] group-hover:border-white/20 transition-all duration-500 relative overflow-hidden flex items-center justify-center"
                >
                  <img
                    src={project.logo}
                    alt={`${project.title} logo`}
-                   width={768}
-                   height={512}
+                   width={900}
+                   height={600}
                    loading="lazy"
                    draggable={false}
-                   className="w-full h-full object-cover select-none"
+                   className="w-full h-full object-contain p-3 select-none group-hover:scale-105 transition-transform duration-500"
                  />
                </div>
             </div>
