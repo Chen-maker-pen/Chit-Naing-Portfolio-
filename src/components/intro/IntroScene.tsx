@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { Font, type FontData } from "three/examples/jsm/loaders/FontLoader.js";
 import { TextGeometry } from "three/examples/jsm/geometries/TextGeometry.js";
 import outfitBlack from "./outfit-black.json";
+import { PORTRAIT_PHOTO } from "./portrait";
 import type { IntroAudio } from "./introAudio";
 import {
   EXIT_AT,
@@ -20,8 +21,7 @@ import {
   progress,
 } from "./timeline";
 
-const PORTRAIT_URL = "/profile/chit-naing-cutout.webp";
-useTexture.preload(PORTRAIT_URL);
+useTexture.preload(PORTRAIT_PHOTO.url);
 
 const FOV = 32;
 const CAP_HEIGHT = 0.712;
@@ -34,20 +34,21 @@ function getLayout(aspect: number) {
   const tan = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
   const wide = aspect >= 1.15;
   // Wide: the words part around the portrait. Tall: the words sit above it.
-  const width = wide ? 9 : 6.5;
+  const width = wide ? 8.6 : 6.5;
   const minHeight = wide ? 4.5 : 8.6;
   const distance = Math.max(minHeight / 2 / tan, width / 2 / tan / aspect);
-  const viewHeight = 2 * distance * tan;
-  const portraitSize = wide ? 3.65 : 5.6;
-  const portraitBottom = -Math.min(viewHeight / 2, wide ? 2.4 : 4.6);
-  const portraitTop = portraitBottom + portraitSize;
+  const hairY = wide ? 1.5 : 0.6;
+  const portraitHeight = (wide ? 1.5 : 2.8) / PORTRAIT_PHOTO.headHeight;
   return {
     distance,
-    portraitSize,
-    portraitY: portraitBottom + portraitSize / 2,
+    portraitHeight,
+    portraitWidth: portraitHeight * PORTRAIT_PHOTO.aspect,
+    portraitY: hairY + PORTRAIT_PHOTO.hairTop * portraitHeight - portraitHeight / 2,
+    haloY: hairY - (wide ? 0.8 : 1.6),
+    haloSize: wide ? 6 : 9,
     parts: wide,
-    gap: 1.95,
-    textY: wide ? portraitTop - 1.12 : portraitTop + 0.8,
+    gap: 1.6,
+    textY: wide ? hairY - 0.93 : hairY + 1.05,
   };
 }
 
@@ -213,7 +214,7 @@ interface SceneProps {
 function Stage({ playing, audio, onReady, onName, onExit }: SceneProps) {
   const { camera, gl, scene, size } = useThree();
   const layout = useMemo(() => getLayout(size.width / size.height), [size]);
-  const photo = useTexture(PORTRAIT_URL);
+  const photo = useTexture(PORTRAIT_PHOTO.url);
 
   const time = useRef(0);
   const shake = useRef(0);
@@ -424,8 +425,8 @@ function Stage({ playing, audio, onReady, onName, onExit }: SceneProps) {
       </mesh>
 
       <group ref={world}>
-        <mesh ref={halo} position={[0, layout.portraitY + layout.portraitSize * 0.12, -0.9]}>
-          <planeGeometry args={[layout.portraitSize * 2.1, layout.portraitSize * 1.7]} />
+        <mesh ref={halo} position={[0, layout.haloY, -0.9]}>
+          <planeGeometry args={[layout.haloSize * 1.25, layout.haloSize]} />
           <meshBasicMaterial map={assets.glow} transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} />
         </mesh>
 
@@ -449,7 +450,7 @@ function Stage({ playing, audio, onReady, onName, onExit }: SceneProps) {
         </group>
 
         <mesh ref={portrait} position={[0, layout.portraitY, 0.45]} material={assets.portraitMaterial} visible={false} renderOrder={2}>
-          <planeGeometry args={[layout.portraitSize, layout.portraitSize]} />
+          <planeGeometry args={[layout.portraitWidth, layout.portraitHeight]} />
         </mesh>
       </group>
     </>
