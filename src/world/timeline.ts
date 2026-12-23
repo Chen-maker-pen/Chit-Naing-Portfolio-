@@ -1,4 +1,4 @@
-/** Every moment of the intro, in seconds. The scene and the sound both read from here. */
+/** Every moment of the intro and the page transitions, in seconds. Picture and sound both read from here. */
 
 export const WORDS = ["SOFTWARE", "ENGINEER"] as const;
 
@@ -34,10 +34,24 @@ export const FLIGHT = 0.5;
 /** The words part to make room for the portrait. */
 export const SPLIT = { start: LAST_IMPACT + 0.4, duration: 0.8 };
 export const PORTRAIT = { start: LAST_IMPACT + 0.45, duration: 1.3 };
-export const NAME_AT = PORTRAIT.start + 1.0;
-export const EXIT_AT = NAME_AT + 2.2;
-/** Length of the cross-fade into the site. */
-export const EXIT_FADE = 0.9;
+/** The name and links appear and the intro becomes the home page. */
+export const HOME_AT = PORTRAIT.start + 1.0;
+/** Everything has come to rest. */
+export const INTRO_END = HOME_AT + 1.5;
+
+/** Page change: the old page leaves, the new page's name lands and bursts open, the new page arrives. */
+export const TURN = {
+  leave: 0.45,
+  firstLetter: 0.5,
+  letterStep: 0.055,
+  flight: 0.34,
+  burst: 1.12,
+  burstDuration: 0.5,
+  swap: 1.2,
+  end: 1.65,
+};
+/** Going home there is no title: the home letters fly back in instead. */
+export const TURN_HOME = { return: 0.3, returnDuration: 1.0, swap: 0.7, end: 1.4 };
 
 export const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 export const progress = (t: number, start: number, duration: number) =>

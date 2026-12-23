@@ -1,5 +1,5 @@
 /**
- * Intro sound effects, synthesised with Web Audio so there are no audio files to download.
+ * The site's sound effects, synthesised with Web Audio so there are no audio files to download.
  * Browsers keep an AudioContext suspended until the visitor clicks, taps or presses a key,
  * so nothing is heard until unlock() has been called from such an event.
  */
@@ -8,12 +8,16 @@
 const SCALE = [0, 3, 5, 7, 10, 12, 15, 17];
 const semitones = (n: number) => 2 ** (n / 12);
 
-export class IntroAudio {
+const MUTED_KEY = "site-muted";
+const VOLUME = 0.7;
+
+class SiteAudio {
   private ctx: AudioContext | null = null;
   private master!: GainNode;
   private reverb!: ConvolverNode;
   private noise!: AudioBuffer;
-  private muted = false;
+  private muted = localStorage.getItem(MUTED_KEY) === "1";
+  private listeners = new Set<() => void>();
 
   constructor() {
     try {
@@ -21,7 +25,7 @@ export class IntroAudio {
       this.ctx = ctx;
 
       this.master = ctx.createGain();
-      this.master.gain.value = 0.7;
+      this.master.gain.value = this.muted ? 0 : VOLUME;
       const limiter = ctx.createDynamicsCompressor();
       limiter.threshold.value = -10;
       limiter.ratio.value = 8;
@@ -45,10 +49,19 @@ export class IntroAudio {
       const wet = ctx.createGain();
       wet.gain.value = 0.35;
       this.reverb.connect(wet).connect(this.master);
+      ctx.addEventListener("statechange", this.notify);
     } catch {
       this.ctx = null; // No Web Audio: the intro simply plays silently.
     }
   }
+
+  /** For useSyncExternalStore. */
+  subscribe = (listener: () => void) => {
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  };
+  isAudible = () => this.audible;
+  private notify = () => this.listeners.forEach((listener) => listener());
 
   get audible() {
     return this.ctx?.state === "running" && !this.muted;
@@ -57,24 +70,81 @@ export class IntroAudio {
   /** Call from a click, tap or key press. */
   async unlock() {
     try {
-      await this.ctx?.resume();
+      if (this.ctx?.state !== "running") await this.ctx?.resume();
     } catch {
       /* still blocked: stay silent */
     }
-    return this.audible;
   }
 
   setMuted(muted: boolean) {
     this.muted = muted;
-    if (this.ctx) this.master.gain.setTargetAtTime(muted ? 0 : 0.7, this.ctx.currentTime, 0.02);
+    localStorage.setItem(MUTED_KEY, muted ? "1" : "0");
+    if (this.ctx) this.master.gain.setTargetAtTime(muted ? 0 : VOLUME, this.ctx.currentTime, 0.02);
+    this.notify();
   }
 
-  fadeOut(seconds: number) {
-    if (this.ctx) this.master.gain.setTargetAtTime(0, this.ctx.currentTime, seconds / 3);
+  /** Button press. */
+  tap() {
+    if (!this.audible) return;
+    this.tone(this.panned(0), { from: 520, to: 780, gain: 0.12, decay: 0.09, type: "triangle" });
   }
 
-  dispose() {
-    if (this.ctx && this.ctx.state !== "closed") void this.ctx.close();
+  /** Skill tiles play like a xylophone. */
+  note(index: number, pan: number) {
+    if (!this.audible) return;
+    const pitch = 440 * semitones(SCALE[index % SCALE.length]);
+    const out = this.panned(pan);
+    this.tone(out, { from: pitch, gain: 0.1, decay: 0.35 });
+    this.tone(out, { from: pitch * 4, gain: 0.025, decay: 0.12 });
+  }
+
+  /** Turning to another project. */
+  flip(direction: number) {
+    if (!this.audible) return;
+    this.burst(this.panned(direction * 0.4), {
+      from: direction > 0 ? 500 : 1900,
+      to: direction > 0 ? 1900 : 500,
+      gain: 0.35,
+      attack: 0.08,
+      decay: 0.2,
+      q: 1.4,
+    });
+  }
+
+  /** Rushing off to another page. */
+  warp(direction: number) {
+    if (!this.audible) return;
+    const out = this.panned(0);
+    this.burst(out, { from: 180, to: 4200, gain: 0.55, attack: 0.75, decay: 0.55, q: 0.9 });
+    this.tone(out, {
+      from: direction > 0 ? 90 : 260,
+      to: direction > 0 ? 360 : 70,
+      gain: 0.16,
+      attack: 0.5,
+      decay: 0.6,
+      type: "sawtooth",
+    });
+  }
+
+  /** One letter of a page title: a lighter version of letter(). */
+  title(index: number, pan: number) {
+    if (!this.audible) return;
+    const out = this.panned(pan);
+    const pitch = 330 * semitones(SCALE[index % SCALE.length]);
+    this.tone(out, { from: 170, to: 60, gain: 0.35, decay: 0.12 });
+    [1, 2.76, 5.4].forEach((ratio, i) =>
+      this.tone(out, { from: pitch * ratio, gain: 0.1 / (i + 1), decay: 0.3 / (i + 1) }),
+    );
+  }
+
+  /** The title bursts open and the new page comes through. */
+  arrive() {
+    if (!this.audible) return;
+    const out = this.panned(0);
+    this.tone(out, { from: 130, to: 34, gain: 0.8, decay: 0.7 });
+    [0, 7, 12].forEach((step, i) =>
+      this.tone(out, { from: 330 * semitones(step), gain: 0.07, attack: 0.02 + i * 0.05, decay: 1, type: "triangle" }),
+    );
   }
 
   /** One letter landing: sub thump, metal ring and a short click. */
@@ -164,3 +234,5 @@ export class IntroAudio {
     source.stop(end);
   }
 }
+
+export const siteAudio = new SiteAudio();
