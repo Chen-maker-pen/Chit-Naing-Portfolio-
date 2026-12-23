@@ -12,12 +12,12 @@ export default function About() {
         <aside className="lg:sticky lg:top-28 grid sm:grid-cols-[16rem_1fr] lg:grid-cols-1 gap-8 items-center">
           <Tilt className="rounded-2xl max-w-64 lg:max-w-none">
             <img
-              src="/profile/chit-naing.jpg"
+              src="/profile/chit-naing-waist-up.webp"
               alt="Chit Naing"
-              width={680}
-              height={850}
+              width={1122}
+              height={1402}
               draggable={false}
-              className="w-full h-auto rounded-2xl border border-white/15"
+              className="w-full h-auto rounded-2xl border border-white/15 bg-[radial-gradient(circle_at_50%_38%,#9f7bff,#5b34c9_38%,#22124f_72%,#120a2b)]"
             />
           </Tilt>
           <div className="space-y-5">
