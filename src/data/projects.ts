@@ -56,7 +56,7 @@ export const projects: Project[] = [
     slug: "quotation-converter",
     title: "MOCOF AI Quotation Converter",
     summary: "Turns a Chinese supplier quotation into an editable customer quotation in MYR.",
-    description: "MOCOF AI Quotation Converter reads Chinese supplier Excel or PDF quotations, detects the real customer spaces in the project, applies the matching MOCOF quotation recipe, and produces a professional customer workbook in MYR. Product descriptions are translated into English with Gemini while the source information is kept for review, and the result can be edited in a spreadsheet grid and exported as Excel or PDF.",
+    description: "MOCOF AI Quotation Converter reads Chinese supplier Excel quotations, detects the real customer spaces in the project, applies the matching MOCOF quotation recipe, and produces a professional customer workbook in MYR. Product descriptions are translated into English with Gemini while the source information is kept for review, and the result can be edited in a spreadsheet grid and exported as Excel or PDF.",
     tags: ["React", "TypeScript", "Express", "Gemini API", "ExcelJS", "Vercel"],
     liveUrl: "https://mocof-ai-quotation-converter-2siq.vercel.app/",
     githubUrl: "https://github.com/Chen-maker-pen/mocof-ai-quotation-converter",
@@ -68,7 +68,7 @@ export const projects: Project[] = [
     specs: {
       objective: "Turn a Chinese supplier renovation quotation into a customer-ready, editable MOCOF quotation in MYR that a manager can review and send.",
       features: [
-        "Upload Chinese supplier Excel (.xlsx) or PDF quotations",
+        "Upload Chinese supplier Excel (.xlsx) quotations",
         "Detects the quotation Area (1 to 10) by counting real rooms only, not add-on services",
         "Spreadsheet editor (columns A to J) with cell references, formulas and in-cell editing",
         "Plain-English manager instructions applied as audited cell changes, then export to Excel or PDF"
