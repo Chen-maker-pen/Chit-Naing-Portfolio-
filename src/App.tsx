@@ -81,12 +81,10 @@ export default function App() {
       if (event.target instanceof Element && event.target.closest("[data-sound-toggle]")) return;
       void siteAudio.unlock();
     };
-    window.addEventListener("pointerdown", unlock);
-    window.addEventListener("keydown", unlock);
-    return () => {
-      window.removeEventListener("pointerdown", unlock);
-      window.removeEventListener("keydown", unlock);
-    };
+    // Browsers differ in which of these they accept as a press.
+    const presses = ["pointerdown", "pointerup", "touchend", "click", "keydown"];
+    presses.forEach((press) => window.addEventListener(press, unlock, true));
+    return () => presses.forEach((press) => window.removeEventListener(press, unlock, true));
   }, []);
 
   useEffect(() => {

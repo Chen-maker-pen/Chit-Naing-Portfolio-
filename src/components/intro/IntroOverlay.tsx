@@ -1,10 +1,11 @@
 import { useEffect } from "react";
 import { motion } from "motion/react";
 import { Volume2 } from "lucide-react";
+import { siteAudio } from "../../lib/siteAudio";
 import SoundToggle from "../layout/SoundToggle";
 
-/** Start silently if the visitor has not clicked by then. */
-const GATE_SECONDS = 5;
+/** Start anyway if the browser has not switched the sound on by then. */
+const SOUND_TIMEOUT_MS = 1000;
 
 interface IntroOverlayProps {
   phase: "loading" | "gate" | "playing";
@@ -14,11 +15,15 @@ interface IntroOverlayProps {
 
 /** The buttons over the intro. The animation itself is in world/HomeSet. */
 export default function IntroOverlay({ phase, onStart, onSkip }: IntroOverlayProps) {
-  useEffect(() => {
-    if (phase !== "gate") return;
-    const timer = setTimeout(onStart, GATE_SECONDS * 1000);
-    return () => clearTimeout(timer);
-  }, [phase, onStart]);
+  // The intro waits for a press: browsers keep a page silent until there has been one.
+  const enterWithSound = () => {
+    const timeout = new Promise((resolve) => setTimeout(resolve, SOUND_TIMEOUT_MS));
+    void Promise.race([siteAudio.turnOn(), timeout]).then(onStart);
+  };
+  const enterSilently = () => {
+    siteAudio.setMuted(true);
+    onStart();
+  };
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -38,12 +43,7 @@ export default function IntroOverlay({ phase, onStart, onSkip }: IntroOverlayPro
       transition={{ duration: 0.4 }}
     >
       {phase === "gate" && (
-        <button
-          type="button"
-          autoFocus
-          onClick={onStart}
-          className="absolute inset-0 flex flex-col items-center justify-center gap-6 cursor-pointer outline-none group"
-        >
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-6">
           <motion.img
             src="/logos/cn-mark-white.png"
             alt=""
@@ -51,19 +51,14 @@ export default function IntroOverlay({ phase, onStart, onSkip }: IntroOverlayPro
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
           />
-          <span className="button-primary group-hover:scale-105 group-focus-visible:ring-2 ring-white">
+          <button type="button" autoFocus onClick={enterWithSound} className="button-primary hover:scale-105 focus-visible:ring-2 ring-white">
             <Volume2 className="size-5" />
             Enter with sound
-          </span>
-          <span className="block w-40 h-0.5 rounded-full bg-white/10 overflow-hidden">
-            <motion.span
-              className="block h-full bg-primary origin-left"
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: GATE_SECONDS, ease: "linear" }}
-            />
-          </span>
-        </button>
+          </button>
+          <button type="button" data-sound-toggle onClick={enterSilently} className="button-quiet border-transparent">
+            Enter without sound
+          </button>
+        </div>
       )}
 
       {phase === "playing" && <SoundToggle className="absolute top-5 left-5 bg-bg/60 border border-white/15" />}
