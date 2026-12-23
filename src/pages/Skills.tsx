@@ -1,9 +1,20 @@
 import { useState, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { Bot, Clapperboard, Database, FlaskConical, Mic, ScanText, SearchCheck } from "lucide-react";
 import { skillGroups, type Skill } from "../data/skills";
 import PageShell from "../components/layout/PageShell";
 import { siteAudio } from "../lib/siteAudio";
 import { cn } from "../lib/utils";
+
+const icons = {
+  bot: Bot,
+  clapperboard: Clapperboard,
+  database: Database,
+  flask: FlaskConical,
+  mic: Mic,
+  scan: ScanText,
+  search: SearchCheck,
+};
 
 const filters = [{ id: "all", label: "All" }, ...skillGroups];
 
@@ -55,7 +66,8 @@ export default function Skills() {
 }
 
 function Tile({ skill, index }: { skill: Skill; index: number }) {
-  const { name, logo: Logo, dark } = skill;
+  const { name, logo, icon, dark } = skill;
+  const Icon = icon && icons[icon];
   const play = (x: number) => siteAudio.note(index, (x / window.innerWidth) * 1.4 - 0.7);
   return (
     <motion.li
@@ -68,11 +80,10 @@ function Tile({ skill, index }: { skill: Skill; index: number }) {
       onHoverStart={(event) => play(event.clientX)}
       className="skill-tile panel aspect-square flex flex-col items-center justify-center gap-3 p-2 text-center"
     >
-      {typeof Logo === "string" ? (
-        <img src={`/skills/${Logo}.svg`} alt="" draggable={false} className={cn("size-10 md:size-11 object-contain", dark && "invert")} />
-      ) : (
-        <Logo className="size-10 md:size-11 text-violet-300" strokeWidth={1.5} />
+      {logo && (
+        <img src={`/skills/${logo}.svg`} alt="" draggable={false} className={cn("size-10 md:size-11 object-contain", dark && "invert")} />
       )}
+      {Icon && <Icon className="size-10 md:size-11 text-violet-300" strokeWidth={1.5} />}
       <span className="text-sm font-semibold text-white/90 leading-tight">{name}</span>
     </motion.li>
   );

@@ -1,9 +1,10 @@
-import { Bot, Clapperboard, Database, FlaskConical, Mic, ScanText, SearchCheck, type LucideIcon } from "lucide-react";
-
+/** This list is also read by the chatbot on the server, so it holds names only and no components. */
 export interface Skill {
   name: string;
-  /** File name in public/skills, or an icon for tools that have no logo file. */
-  logo: string | LucideIcon;
+  /** File name in public/skills. */
+  logo?: string;
+  /** For tools that have no logo file. */
+  icon?: "bot" | "clapperboard" | "database" | "flask" | "mic" | "scan" | "search";
   /** The logo is black and has to be flipped to show on the dark tiles. */
   dark?: boolean;
 }
@@ -18,7 +19,7 @@ export const skillGroups: { id: string; label: string; skills: Skill[] }[] = [
       { name: "PHP", logo: "php" },
       { name: "Dart", logo: "dart" },
       { name: "Python", logo: "python" },
-      { name: "SQL", logo: Database },
+      { name: "SQL", icon: "database" },
       { name: "HTML5", logo: "html5" },
       { name: "CSS3", logo: "css3" },
     ],
@@ -39,7 +40,7 @@ export const skillGroups: { id: string; label: string; skills: Skill[] }[] = [
     label: "Mobile",
     skills: [
       { name: "Flutter", logo: "flutter" },
-      { name: "Google ML Kit", logo: ScanText },
+      { name: "Google ML Kit", icon: "scan" },
     ],
   },
   {
@@ -60,8 +61,8 @@ export const skillGroups: { id: string; label: string; skills: Skill[] }[] = [
     skills: [
       { name: "Claude API", logo: "claude" },
       { name: "Gemini API", logo: "gemini" },
-      { name: "Botpress", logo: Bot },
-      { name: "Web Speech API", logo: Mic },
+      { name: "Botpress", icon: "bot" },
+      { name: "Web Speech API", icon: "mic" },
     ],
   },
   {
@@ -71,7 +72,7 @@ export const skillGroups: { id: string; label: string; skills: Skill[] }[] = [
       { name: "Three.js", logo: "threejs", dark: true },
       { name: "WebGL", logo: "webgl" },
       { name: "Blender", logo: "blender" },
-      { name: "CapCut", logo: Clapperboard },
+      { name: "CapCut", icon: "clapperboard" },
     ],
   },
   {
@@ -86,8 +87,8 @@ export const skillGroups: { id: string; label: string; skills: Skill[] }[] = [
       { name: "Railway", logo: "railway" },
       { name: "Render", logo: "render" },
       { name: "Cloudflare", logo: "cloudflareworkers" },
-      { name: "PHPUnit", logo: FlaskConical },
-      { name: "PHPStan", logo: SearchCheck },
+      { name: "PHPUnit", icon: "flask" },
+      { name: "PHPStan", icon: "search" },
     ],
   },
 ];

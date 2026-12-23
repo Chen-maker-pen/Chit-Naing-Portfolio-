@@ -15,6 +15,13 @@
 /* The shape at which world/layout.ts puts the portrait between the words. */
 @custom-variant wide (@media (min-aspect-ratio: 115/100));
 
+/* Too small a window for the chat to float beside the page: it covers the page instead. */
+@custom-variant compact {
+  @media (max-width: 639px), (max-height: 559px) {
+    @slot;
+  }
+}
+
 @layer base {
   body {
     @apply bg-bg text-[#e0e0e0] antialiased selection:bg-primary/30 
