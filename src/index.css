@@ -1,19 +1,23 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;600;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --font-display: "Outfit", sans-serif;
 
   --color-primary: #8b5cf6;
+  /* For white text on violet. */
+  --color-primary-deep: #6d3fe0;
   --color-secondary: #00F0FF;
   --color-bg: #050505;
 }
 
+/* The shape at which world/layout.ts puts the portrait between the words. */
+@custom-variant wide (@media (min-aspect-ratio: 115/100));
+
 @layer base {
   body {
-    @apply bg-bg text-[#e0e0e0] antialiased selection:bg-primary/30 overflow-x-hidden;
+    @apply bg-bg text-[#e0e0e0] antialiased selection:bg-primary/30 
   }
 }
 
@@ -21,18 +25,88 @@
   @apply bg-white/[0.03] backdrop-blur-xl border border-white/10;
 }
 
-.neon-cyan {
-  text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+.chrome-text {
+  background: linear-gradient(to bottom, #f6f4ff 18%, #8f87b5 48%, #3a1fa8 52%, #7c4dff 66%, #f1ecff 90%);
+  background-clip: text;
+  color: transparent;
 }
 
-.neon-purple {
-  text-shadow: 0 0 10px rgba(112, 0, 255, 0.4);
+@layer components {
+  .panel {
+    @apply rounded-3xl bg-[#0b0914]/85 border border-white/10;
+  }
+
+  .button-primary {
+    @apply min-h-12 px-6 inline-flex items-center gap-2.5 rounded-xl bg-primary-deep text-white font-bold transition hover:brightness-115 cursor-pointer;
+  }
+
+  .button-quiet {
+    @apply min-h-11 px-4 inline-flex items-center gap-2 rounded-xl border border-white/15 text-white/85 font-semibold transition-colors hover:text-white hover:border-white/40 cursor-pointer;
+  }
 }
 
-.grid-floor {
-  background-image: linear-gradient(var(--color-primary) 1px, transparent 1px), linear-gradient(90deg, var(--color-primary) 1px, transparent 1px);
-  background-size: 40px 40px;
-  mask-image: linear-gradient(to top, rgba(0,0,0,1), rgba(0,0,0,0));
+/* On a tall screen the text starts below the chin, wherever world/layout.ts puts it:
+   92px of menu, then 4.4 of the 6.5 x 8.6 units it fits. 6rem of that is the text's own fade-in. */
+.home-stage {
+  padding-top: calc(92px + 4.4 * min(100vw / 6.5, 100svh / 8.6) - 6rem);
+}
+
+/* As wide as the 3D words: 7.5 of the 8.6 x 4.5 units world/layout.ts fits on a wide screen. */
+@variant wide {
+  .home-stage {
+    padding-top: 59svh;
+  }
+  .home-columns {
+    width: calc(7.5 * min(100vw / 8.6, 100svh / 4.5));
+  }
+}
+
+.tilt {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.18s ease-out;
+}
+.tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+  background: radial-gradient(circle at var(--light-x, 50%) var(--light-y, 50%), rgb(196 181 253 / 0.18), transparent 55%);
+}
+.tilt:hover::after {
+  opacity: 1;
+}
+
+/* A band of light crosses the tile. */
+.skill-tile {
+  position: relative;
+  overflow: hidden;
+}
+.skill-tile::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 42%, rgb(196 181 253 / 0.28) 50%, transparent 58%);
+  transform: translateX(-80%);
+}
+@media (hover: hover) {
+  .skill-tile:hover {
+    border-color: var(--color-primary);
+  }
+  .skill-tile:hover::after {
+    transform: translateX(80%);
+    transition: transform 0.6s ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt {
+    transform: none;
+  }
 }
 
 /* Custom Scrollbar */
@@ -47,5 +121,5 @@
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #00F0FF33;
+  background: #8b5cf6;
 }
