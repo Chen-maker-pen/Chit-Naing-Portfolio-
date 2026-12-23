@@ -17,6 +17,19 @@ export const fields = [
   "3D Animation",
 ] as const;
 
+/** What the chatbot says about each field when a visitor asks about services. */
+export const services: Record<(typeof fields)[number], string> = {
+  "Software Engineering":
+    "Designing, building, testing and deploying software, with automated tests and continuous integration in GitHub Actions.",
+  "Full Stack Development":
+    "Complete web apps and SaaS tools: React or Vue front ends, Node.js, Express or CakePHP back ends, and MySQL, SQLite or Firebase for data.",
+  "Mobile Development": "Cross-platform Android and iOS apps from one Flutter codebase, such as Chit-Chat Reminder.",
+  "AI Automation":
+    "Automating business tasks with AI and API integrations, chatbots, and features built on the Claude and Gemini APIs.",
+  "3D Animation":
+    "3D product demos and room-renovation animations in Blender, and interactive 3D web experiences and browser games in Three.js.",
+};
+
 export const experience = [
   {
     role: "Part-time IT Developer",

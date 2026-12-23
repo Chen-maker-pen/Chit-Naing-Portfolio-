@@ -5,6 +5,7 @@
 
 import { Component, useCallback, useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import Chatbot from "./components/chat/Chatbot";
 import IntroOverlay from "./components/intro/IntroOverlay";
 import Navbar from "./components/layout/Navbar";
 import { PAGES, useRoute, type PageId } from "./lib/router";
@@ -158,6 +159,8 @@ export default function App() {
           {page === "skills" && <Skills />}
         </PageStage>
       )}
+
+      {introDone && <Chatbot />}
     </div>
   );
 }

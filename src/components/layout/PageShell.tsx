@@ -13,7 +13,7 @@ interface PageShellProps {
 /** Shared frame of About, Projects and Skills: a title, the content, and the way on to the next page. */
 export default function PageShell({ title, lead, next, children }: PageShellProps) {
   return (
-    <main className="relative max-w-7xl mx-auto px-5 md:px-10 pt-28 md:pt-36 pb-16">
+    <main className="relative max-w-7xl mx-auto px-5 md:px-10 pt-28 md:pt-36 pb-28">
       <h1 className="chrome-text w-fit font-display font-extrabold text-5xl md:text-7xl tracking-tight pb-2">{title}</h1>
       {lead && <p className="mt-4 max-w-2xl text-lg text-white/75 leading-relaxed">{lead}</p>}
       <div className="mt-10 md:mt-14">{children}</div>
