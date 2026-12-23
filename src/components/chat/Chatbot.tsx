@@ -53,9 +53,15 @@ export default function Chatbot() {
     if (!next) launcher.current?.focus();
   };
 
-  // On a phone the chat covers the page, so following a link has to uncover it.
+  // Where the chat covers the page (see "compact" in index.css), following a link has to uncover it.
   const handleNavigate = () => {
-    if (window.matchMedia("(max-width: 639px)").matches) setOpen(false);
+    if (window.matchMedia("(max-width: 639px), (max-height: 559px)").matches) setOpen(false);
+  };
+
+  /** Ready to type, except on a touch screen, where the keyboard would cover the answers. */
+  const focusChat = () => {
+    const target = window.matchMedia("(pointer: coarse)").matches ? log.current : input.current;
+    target?.focus({ preventScroll: true });
   };
 
   const ask = async (text: string) => {
@@ -86,7 +92,7 @@ export default function Chatbot() {
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
     void ask(draft);
-    input.current?.focus();
+    focusChat();
   };
 
   return (
@@ -107,9 +113,9 @@ export default function Chatbot() {
             animate={{ opacity: 1, rotateX: 0, rotateY: 0, scale: 1 }}
             exit={{ opacity: 0, rotateX: 25, rotateY: -20, scale: 0.6 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            onAnimationComplete={() => open && input.current?.focus({ preventScroll: true })}
+            onAnimationComplete={() => open && focusChat()}
             style={{ transformPerspective: 1100, transformOrigin: "100% 100%" }}
-            className="fixed inset-x-3 bottom-3 top-20 sm:top-auto sm:left-auto sm:right-6 sm:bottom-24 sm:w-[25rem] sm:h-[min(36rem,100svh-12rem)] flex flex-col rounded-3xl bg-[#0b0914] border border-white/15 shadow-2xl shadow-violet-950/60 overflow-hidden"
+            className="fixed right-6 bottom-24 w-[25rem] h-[min(36rem,100svh-12rem)] compact:inset-x-3 compact:top-18 compact:bottom-3 compact:w-auto compact:max-w-xl compact:ml-auto compact:h-auto flex flex-col rounded-3xl bg-[#0b0914] border border-white/15 shadow-2xl shadow-violet-950/60 overflow-hidden"
           >
             <header className="flex items-center gap-3 pl-5 pr-2 py-2 border-b border-white/10">
               <Bot className="size-6 text-violet-300 shrink-0" />
@@ -124,7 +130,7 @@ export default function Chatbot() {
               </button>
             </header>
 
-            <div ref={log} role="log" aria-live="polite" className="flex-1 overflow-y-auto overscroll-contain px-4 py-5 flex flex-col gap-3">
+            <div ref={log} role="log" aria-live="polite" tabIndex={-1} className="outline-none flex-1 overflow-y-auto overscroll-contain px-4 py-5 flex flex-col gap-3">
               <Bubble role="model">{GREETING}</Bubble>
               {messages.map((message, i) => (
                 <Bubble key={i} role={message.role}>
@@ -151,7 +157,10 @@ export default function Chatbot() {
                     <li key={suggestion}>
                       <button
                         type="button"
-                        onClick={() => void ask(suggestion)}
+                        onClick={() => {
+                          void ask(suggestion);
+                          focusChat();
+                        }}
                         className="min-h-11 px-4 rounded-full border border-violet-400/40 text-left text-sm font-semibold text-violet-200 hover:bg-violet-500/15 hover:text-white transition-colors cursor-pointer"
                       >
                         {suggestion}
@@ -205,7 +214,7 @@ export default function Chatbot() {
         style={{ transformPerspective: 500 }}
         className={cn(
           "size-14 md:size-16 grid place-items-center rounded-full bg-gradient-to-b from-violet-400 to-primary-deep text-white border border-white/30 shadow-lg shadow-violet-700/40 cursor-pointer",
-          open && "max-sm:hidden",
+          open && "compact:hidden",
         )}
       >
         {open ? <X className="size-7" /> : <Bot className="size-7 md:size-8" />}
