@@ -1,13 +1,10 @@
-/**
- * The cut-out photo in the intro. The layout is sized from the head, so a waist-up photo
- * works too: point url at the new file and measure the three numbers from it.
- */
+/** The cut-out photo in the intro. To swap it, change url and measure these numbers from the new file. */
 export const PORTRAIT_PHOTO = {
-  url: "/profile/chit-naing-cutout.webp",
+  url: "/profile/chit-naing-waist-up.webp",
   /** Image width divided by its height. */
-  aspect: 1,
+  aspect: 1122 / 1402,
   /** Space above the hair, as a fraction of the image height. */
-  hairTop: 0.05,
+  hairTop: 0.068,
   /** Hair to chin, as a fraction of the image height. */
-  headHeight: 0.575,
+  headHeight: 0.325,
 };

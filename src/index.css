@@ -11,6 +11,9 @@
   --color-bg: #050505;
 }
 
+/* Matches the shape at which the intro puts the portrait between the words. */
+@custom-variant wide (@media (min-aspect-ratio: 115/100));
+
 @layer base {
   body {
     @apply bg-bg text-[#e0e0e0] antialiased selection:bg-primary/30 overflow-x-hidden;

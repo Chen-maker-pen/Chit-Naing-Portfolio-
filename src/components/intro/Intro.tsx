@@ -176,13 +176,13 @@ export default function Intro({ onReveal, onDone }: IntroProps) {
       )}
 
       <motion.div
-        className="absolute inset-x-0 bottom-0 pt-24 pb-[7vh] text-center pointer-events-none bg-gradient-to-t from-bg via-bg/80 to-transparent"
+        className="absolute inset-x-0 bottom-0 pt-24 pb-[7vh] text-center pointer-events-none bg-gradient-to-t from-bg via-bg/80 to-transparent wide:bg-none wide:left-[7vw] wide:right-auto wide:pb-[13vh] wide:text-left"
         initial={{ opacity: 0, y: 24 }}
         animate={showName ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
         <p className="font-mono text-xs uppercase tracking-[0.4em] text-violet-300 mb-2">Hello, I'm</p>
-        <p className="font-display font-extrabold text-5xl md:text-7xl tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
+        <p className="font-display font-extrabold text-5xl md:text-7xl wide:text-[5vw] tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]">
           Chit Naing
         </p>
       </motion.div>
