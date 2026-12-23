@@ -2,19 +2,19 @@ import { motion } from "motion/react";
 import Hero3D from "../canvas/Hero3D";
 import { Sparkles, Github, Linkedin, Mail } from "lucide-react";
 
-const Hero = () => {
+const Hero = ({ revealed }: { revealed: boolean }) => {
   return (
     <section className="relative w-full min-h-screen mx-auto flex flex-col items-center justify-center pt-20 overflow-hidden">
       {/* 3D Background (Centered or slightly offset) */}
       <div className="absolute inset-0 z-0 pointer-events-none opacity-40">
-        <Hero3D />
+        {revealed && <Hero3D />}
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full grid lg:grid-cols-2 gap-12 items-center">
         {/* Left: Typography & Bio */}
         <motion.div
            initial={{ opacity: 0, x: -50 }}
-           animate={{ opacity: 1, x: 0 }}
+           animate={revealed ? { opacity: 1, x: 0 } : undefined}
            transition={{ duration: 0.8, ease: "easeOut" }}
            className="relative z-20"
         >
@@ -82,7 +82,7 @@ const Hero = () => {
         {/* Right: Code Card & Stats */}
         <motion.div
            initial={{ opacity: 0, x: 50 }}
-           animate={{ opacity: 1, x: 0 }}
+           animate={revealed ? { opacity: 1, x: 0 } : undefined}
            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
            className="relative"
         >

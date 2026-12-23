@@ -13,9 +13,17 @@ import Education from "./components/sections/Education";
 import Contact from "./components/sections/Contact";
 import StarsCanvas from "./components/canvas/Stars";
 import AIChatbot from "./components/layout/AIChatbot";
+import Intro, { shouldPlayIntro } from "./components/intro/Intro";
+import { useCallback, useState } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
 
 export default function App() {
+  const [showIntro, setShowIntro] = useState(shouldPlayIntro);
+  // The site's own 3D canvases wait for the intro so the two never compete for the GPU.
+  const [revealed, setRevealed] = useState(!showIntro);
+  const reveal = useCallback(() => setRevealed(true), []);
+  const finishIntro = useCallback(() => setShowIntro(false), []);
+
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
@@ -24,7 +32,9 @@ export default function App() {
   });
 
   return (
-    <div className="relative z-0 bg-bg">
+    <>
+    {showIntro && <Intro onReveal={reveal} onDone={finishIntro} />}
+    <div className="relative z-0 bg-bg" inert={!revealed}>
       {/* Scroll Progress Bar */}
       <motion.div 
         className="fixed top-0 left-0 right-0 h-1 bg-primary origin-[0%] z-[60]" 
@@ -44,8 +54,8 @@ export default function App() {
       <Navbar />
       
       <div className="relative">
-        <Hero />
-        <StarsCanvas />
+        <Hero revealed={revealed} />
+        {revealed && <StarsCanvas />}
       </div>
 
       <div className="relative z-10">
@@ -63,7 +73,8 @@ export default function App() {
       </footer>
 
       {/* Floating Interactive Virtual Assistant & AI Chatbot */}
-      <AIChatbot />
+      {revealed && <AIChatbot />}
     </div>
+    </>
   );
 }
