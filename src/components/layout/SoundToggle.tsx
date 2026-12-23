@@ -6,8 +6,8 @@ import { cn } from "../../lib/utils";
 export default function SoundToggle({ className }: { className?: string }) {
   const on = useSyncExternalStore(siteAudio.subscribe, siteAudio.isAudible);
   const toggle = () => {
-    siteAudio.setMuted(on);
-    if (!on) void siteAudio.unlock().then(() => siteAudio.tap());
+    if (on) siteAudio.setMuted(true);
+    else void siteAudio.turnOn().then(() => siteAudio.tap());
   };
   return (
     <button

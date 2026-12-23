@@ -9,7 +9,7 @@ const SCALE = [0, 3, 5, 7, 10, 12, 15, 17];
 const semitones = (n: number) => 2 ** (n / 12);
 
 const MUTED_KEY = "site-muted";
-const VOLUME = 0.7;
+const VOLUME = 1;
 
 class SiteAudio {
   private ctx: AudioContext | null = null;
@@ -28,8 +28,12 @@ class SiteAudio {
       this.master.gain.value = this.muted ? 0 : VOLUME;
       const limiter = ctx.createDynamicsCompressor();
       limiter.threshold.value = -10;
-      limiter.ratio.value = 8;
-      this.master.connect(limiter).connect(ctx.destination);
+      limiter.ratio.value = 20;
+      limiter.attack.value = 0.001;
+      // The limiter lets the very start of a hit through, so leave it some room.
+      const output = ctx.createGain();
+      output.gain.value = 0.78;
+      this.master.connect(limiter).connect(output).connect(ctx.destination);
 
       this.noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
       const samples = this.noise.getChannelData(0);
@@ -76,6 +80,15 @@ class SiteAudio {
     }
   }
 
+  /** For buttons that promise sound: also undoes a mute kept from an earlier visit. Call it from a click. */
+  async turnOn() {
+    // Safari on iPhone: keep playing when the ring switch is set to silent.
+    const { audioSession } = navigator as Navigator & { audioSession?: { type: string } };
+    if (audioSession) audioSession.type = "playback";
+    this.setMuted(false);
+    await this.unlock();
+  }
+
   setMuted(muted: boolean) {
     this.muted = muted;
     localStorage.setItem(MUTED_KEY, muted ? "1" : "0");
@@ -86,7 +99,7 @@ class SiteAudio {
   /** Button press. */
   tap() {
     if (!this.audible) return;
-    this.tone(this.panned(0), { from: 520, to: 780, gain: 0.12, decay: 0.09, type: "triangle" });
+    this.tone(this.panned(0), { from: 520, to: 780, gain: 0.4, decay: 0.1, type: "triangle" });
   }
 
   /** Skill tiles play like a xylophone. */
@@ -94,8 +107,8 @@ class SiteAudio {
     if (!this.audible) return;
     const pitch = 440 * semitones(SCALE[index % SCALE.length]);
     const out = this.panned(pan);
-    this.tone(out, { from: pitch, gain: 0.1, decay: 0.35 });
-    this.tone(out, { from: pitch * 4, gain: 0.025, decay: 0.12 });
+    this.tone(out, { from: pitch, gain: 0.3, decay: 0.35 });
+    this.tone(out, { from: pitch * 4, gain: 0.08, decay: 0.12 });
   }
 
   /** Turning to another project. */
@@ -104,7 +117,7 @@ class SiteAudio {
     this.burst(this.panned(direction * 0.4), {
       from: direction > 0 ? 500 : 1900,
       to: direction > 0 ? 1900 : 500,
-      gain: 0.35,
+      gain: 1.2,
       attack: 0.08,
       decay: 0.2,
       q: 1.4,
@@ -115,7 +128,7 @@ class SiteAudio {
   warp(direction: number) {
     if (!this.audible) return;
     const out = this.panned(0);
-    this.burst(out, { from: 180, to: 4200, gain: 0.55, attack: 0.75, decay: 0.55, q: 0.9 });
+    this.burst(out, { from: 180, to: 4200, gain: 1.1, attack: 0.75, decay: 0.55, q: 0.9 });
     this.tone(out, {
       from: direction > 0 ? 90 : 260,
       to: direction > 0 ? 360 : 70,
@@ -133,7 +146,7 @@ class SiteAudio {
     const pitch = 330 * semitones(SCALE[index % SCALE.length]);
     this.tone(out, { from: 170, to: 60, gain: 0.35, decay: 0.12 });
     [1, 2.76, 5.4].forEach((ratio, i) =>
-      this.tone(out, { from: pitch * ratio, gain: 0.1 / (i + 1), decay: 0.3 / (i + 1) }),
+      this.tone(out, { from: pitch * ratio, gain: 0.28 / (i + 1), decay: 0.3 / (i + 1) }),
     );
   }
 
@@ -143,7 +156,7 @@ class SiteAudio {
     const out = this.panned(0);
     this.tone(out, { from: 130, to: 34, gain: 0.8, decay: 0.7 });
     [0, 7, 12].forEach((step, i) =>
-      this.tone(out, { from: 330 * semitones(step), gain: 0.07, attack: 0.02 + i * 0.05, decay: 1, type: "triangle" }),
+      this.tone(out, { from: 330 * semitones(step), gain: 0.17, attack: 0.02 + i * 0.05, decay: 1, type: "triangle" }),
     );
   }
 
@@ -157,15 +170,15 @@ class SiteAudio {
     this.tone(out, { from: 150, to: 42, gain: 0.8, decay: 0.24 });
     // Inharmonic partials are what make it read as metal rather than a bell.
     [1, 2.76, 5.4, 8.93].forEach((ratio, i) =>
-      this.tone(out, { from: 220 * pitch * ratio, gain: 0.16 / (i + 1), decay: 0.5 / (i * 0.6 + 1) }),
+      this.tone(out, { from: 220 * pitch * ratio, gain: 0.36 / (i + 1), decay: 0.5 / (i * 0.6 + 1) }),
     );
-    this.burst(out, { from: 5200, to: 1800, gain: 0.3, attack: 0.001, decay: 0.06, q: 0.7 });
+    this.burst(out, { from: 5200, to: 1800, gain: 0.55, attack: 0.001, decay: 0.06, q: 0.7 });
   }
 
   /** Air rushing past as the words part and the portrait rises. */
   whoosh() {
     if (!this.audible) return;
-    this.burst(this.panned(0), { from: 220, to: 3200, gain: 0.7, attack: 0.55, decay: 0.45, q: 1.2 });
+    this.burst(this.panned(0), { from: 220, to: 3200, gain: 1.3, attack: 0.55, decay: 0.45, q: 1.2 });
   }
 
   /** Deep boom and a warm chord when the name appears. */
@@ -176,7 +189,7 @@ class SiteAudio {
     [0, 7, 12, 15, 19].forEach((step, i) =>
       this.tone(out, {
         from: 220 * semitones(step),
-        gain: 0.09,
+        gain: 0.19,
         attack: 0.04 + i * 0.05,
         decay: 2.2,
         type: "triangle",
