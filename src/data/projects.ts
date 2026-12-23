@@ -61,6 +61,10 @@ export const projects: Project[] = [
     liveUrl: "https://mocof-ai-quotation-converter-2siq.vercel.app/",
     githubUrl: "https://github.com/Chen-maker-pen/mocof-ai-quotation-converter",
     logo: "/logos/quotation-converter.webp",
+    screenshots: [
+      { src: "/projects/quotation-converter/new-quotation.jpg", caption: "New quotation with an Area recipe chosen" },
+      { src: "/projects/quotation-converter/dictionary.jpg", caption: "Chinese-to-English terminology rules" }
+    ],
     specs: {
       objective: "Turn a Chinese supplier renovation quotation into a customer-ready, editable MOCOF quotation in MYR that a manager can review and send.",
       features: [
