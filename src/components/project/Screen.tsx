@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Project } from "../../data/projects";
 import { REDUCED_MOTION } from "../../lib/motion";
+import { useCurrentSection } from "../../lib/router";
+import { siteAudio } from "../../lib/siteAudio";
 import { cn } from "../../lib/utils";
 
 const SLIDE_MS = 2600;
 
-/** What runs in a project's frame: a short silent cut of its demo, or its screenshots in turn. */
+/** What runs in a project's frame: a short cut of its demo, or its screenshots in turn. */
 export default function Screen({ project, live }: { project: Project; live: boolean }) {
   const { slug, title, hasDemo, screenshots = [] } = project;
   return hasDemo ? (
@@ -21,6 +23,44 @@ function Loop({ slug, title, live }: { slug: string; title: string; live: boolea
     if (live && !REDUCED_MOTION) video.current!.play().catch(() => {});
     else video.current!.pause();
   }, [live]);
+
+  // Two clips can be on screen while one project covers the other: only the current one is heard.
+  const audible = useSyncExternalStore(siteAudio.subscribe, siteAudio.isAudible);
+  const heard = useCurrentSection() === slug && live && audible && !REDUCED_MOTION;
+  useEffect(() => {
+    if (!heard) return;
+    const clip = video.current!;
+    let sound: AudioBuffer | null = null;
+    let stop = () => {};
+    // The video leads: the sound starts again from its position whenever that jumps, as it does at each repeat.
+    const follow = () => {
+      stop();
+      stop = sound && !clip.paused && clip.readyState > 2 ? siteAudio.play(sound, clip.currentTime) : () => {};
+    };
+    const wait = () => stop();
+    let left = false;
+    siteAudio
+      .load(`/demos/${slug}-loop.m4a`)
+      .then((loaded) => {
+        if (left) return;
+        sound = loaded;
+        follow();
+      })
+      .catch(() => {}); // The clip stays silent.
+    clip.addEventListener("playing", follow);
+    clip.addEventListener("seeked", follow);
+    clip.addEventListener("waiting", wait);
+    clip.addEventListener("pause", wait);
+    return () => {
+      left = true;
+      stop();
+      clip.removeEventListener("playing", follow);
+      clip.removeEventListener("seeked", follow);
+      clip.removeEventListener("waiting", wait);
+      clip.removeEventListener("pause", wait);
+    };
+  }, [heard, slug]);
+
   return (
     <video
       ref={video}

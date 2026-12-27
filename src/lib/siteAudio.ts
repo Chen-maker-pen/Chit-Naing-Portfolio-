@@ -96,6 +96,30 @@ class SiteAudio {
     this.notify();
   }
 
+  /** Loads the sound of a clip. It runs through the site's own output, which the visitor has already switched on. */
+  async load(url: string) {
+    const response = await fetch(url);
+    if (!this.ctx || !response.ok) return null;
+    return this.ctx.decodeAudioData(await response.arrayBuffer());
+  }
+
+  /** Plays a loaded sound from some way in. Returns how to stop it, without a click. */
+  play(sound: AudioBuffer, from: number) {
+    if (!this.audible || !this.ctx || from >= sound.duration) return () => {};
+    const { ctx } = this;
+    const source = ctx.createBufferSource();
+    source.buffer = sound;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.8, ctx.currentTime + 0.05);
+    source.connect(gain).connect(this.master);
+    source.start(0, from);
+    return () => {
+      gain.gain.setTargetAtTime(0, ctx.currentTime, 0.06);
+      source.stop(ctx.currentTime + 0.4);
+    };
+  }
+
   /** Button press. */
   tap() {
     if (!this.audible) return;
