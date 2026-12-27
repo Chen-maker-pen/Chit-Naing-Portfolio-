@@ -37,7 +37,7 @@ ${projects
   .map(
     (project) => `## ${project.title}
 Page on this site: /projects/${project.slug}
-${project.liveUrl ? `Live: ${project.liveUrl}` : "There is no web demo."}
+${project.liveUrl ? `Live: ${project.liveUrl}` : "It cannot be tried in the browser."}${project.hasDemo ? "\nA demo video plays on its page." : ""}
 Code: ${project.githubUrl}
 ${project.description}
 Built with: ${project.tags.join(", ")}
@@ -52,7 +52,7 @@ ${list(project.specs.outcomes)}`,
   .join("\n\n")}
 
 # Pages on this site
-/about (experience, education, CV), /projects, /skills
+/about (experience, education, services, CV), /projects, /skills, /contact
 `;
 
 export const instructions = `You are the assistant on ${profile.name}'s portfolio website. Visitors, often recruiters and possible clients, ask you about ${profile.name}'s background, projects, skills and services.

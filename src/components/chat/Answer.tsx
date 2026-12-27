@@ -3,7 +3,7 @@ import { profile } from "../../data/profile";
 import { projects } from "../../data/projects";
 import PageLink from "../ui/PageLink";
 
-const PAGES = ["/", "/about", "/projects", "/skills", ...projects.map(({ slug }) => `/projects/${slug}`)];
+const PAGES = ["/", "/about", "/projects", "/skills", "/contact", ...projects.map(({ slug }) => `/projects/${slug}`)];
 const FILES_AND_SITES = [
   profile.cv,
   profile.github,
@@ -13,7 +13,7 @@ const FILES_AND_SITES = [
 ];
 
 const PATTERN = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)\)|([\w.+-]+@[\w-]+\.[\w.-]*\w)/g;
-const linkStyle = "font-semibold text-violet-300 underline underline-offset-2 hover:text-white transition-colors";
+const linkStyle = "font-bold underline underline-offset-2 decoration-2 hover:bg-padauk transition-colors";
 
 /** The answer is written by an AI, so only addresses that belong to the portfolio become links. */
 function link(address: string, label: ReactNode, key: number, onNavigate: () => void) {
@@ -32,7 +32,7 @@ function inline(text: string, onNavigate: () => void): ReactNode[] {
   for (const match of text.matchAll(PATTERN)) {
     const [whole, bold, label, address, email] = match;
     parts.push(text.slice(end, match.index));
-    if (bold) parts.push(<strong key={match.index} className="font-semibold text-white">{inline(bold, onNavigate)}</strong>);
+    if (bold) parts.push(<strong key={match.index} className="font-bold">{inline(bold, onNavigate)}</strong>);
     else if (email) parts.push(link(`mailto:${email}`, email, match.index, onNavigate));
     else parts.push(link(address, label, match.index, onNavigate));
     end = match.index + whole.length;
@@ -48,7 +48,7 @@ export default function Answer({ text, onNavigate }: { text: string; onNavigate:
     .map((line, i) => {
       const item = line.match(/^\s*[-*•]\s+(.*)/);
       return item ? (
-        <p key={i} className="pl-4 relative before:content-['•'] before:absolute before:left-0 before:text-violet-400">
+        <p key={i} className="pl-4 relative before:content-['•'] before:absolute before:left-0 before:text-ink/60">
           {inline(item[1], onNavigate)}
         </p>
       ) : (

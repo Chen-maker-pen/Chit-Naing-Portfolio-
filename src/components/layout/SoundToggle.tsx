@@ -18,7 +18,7 @@ export default function SoundToggle({ className }: { className?: string }) {
       aria-label={on ? "Turn sound off" : "Turn sound on"}
       title={on ? "Turn sound off" : "Turn sound on"}
       className={cn(
-        "size-11 shrink-0 grid place-items-center rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer",
+        "size-11 shrink-0 grid place-items-center rounded-full hover:bg-current/15 transition-colors cursor-pointer",
         className,
       )}
     >

@@ -124,33 +124,7 @@ class SiteAudio {
     });
   }
 
-  /** Rushing off to another page. */
-  warp(direction: number) {
-    if (!this.audible) return;
-    const out = this.panned(0);
-    this.burst(out, { from: 180, to: 4200, gain: 1.1, attack: 0.75, decay: 0.55, q: 0.9 });
-    this.tone(out, {
-      from: direction > 0 ? 90 : 260,
-      to: direction > 0 ? 360 : 70,
-      gain: 0.16,
-      attack: 0.5,
-      decay: 0.6,
-      type: "sawtooth",
-    });
-  }
-
-  /** One letter of a page title: a lighter version of letter(). */
-  title(index: number, pan: number) {
-    if (!this.audible) return;
-    const out = this.panned(pan);
-    const pitch = 330 * semitones(SCALE[index % SCALE.length]);
-    this.tone(out, { from: 170, to: 60, gain: 0.35, decay: 0.12 });
-    [1, 2.76, 5.4].forEach((ratio, i) =>
-      this.tone(out, { from: pitch * ratio, gain: 0.28 / (i + 1), decay: 0.3 / (i + 1) }),
-    );
-  }
-
-  /** The title bursts open and the new page comes through. */
+  /** Coming out on the other side of the O. */
   arrive() {
     if (!this.audible) return;
     const out = this.panned(0);

@@ -2,7 +2,7 @@ import type { ComponentProps, MouseEvent } from "react";
 import { navigate } from "../../lib/router";
 import { siteAudio } from "../../lib/siteAudio";
 
-/** A real link that changes page with the 3D transition instead of reloading. */
+/** A real link to a part of this page: it scrolls there instead of reloading. */
 export default function PageLink({ href, onClick, ...props }: ComponentProps<"a"> & { href: string }) {
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(event);
