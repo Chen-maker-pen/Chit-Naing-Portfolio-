@@ -24,7 +24,7 @@ export default function SocialLinks({ className }: { className?: string }) {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="h-11 px-3.5 flex items-center gap-2 rounded-xl bg-bg/60 border border-white/15 text-sm 2xl:text-base font-semibold text-white/85 hover:text-white hover:border-primary hover:bg-primary/20 transition-colors"
+            className="h-11 px-4 flex items-center gap-2 rounded-full border-2 border-current text-sm 2xl:text-base font-bold hover:bg-ink hover:text-padauk hover:border-ink transition-colors"
           >
             {icon}
             <span className="[@media(max-height:480px)]:sr-only">{label}</span>

@@ -1,132 +1,77 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap');
+@import "@fontsource-variable/archivo/standard.css";
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Outfit", sans-serif;
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --color-primary: #8b5cf6;
-  /* For white text on violet. */
-  --color-primary-deep: #6d3fe0;
-  --color-secondary: #00F0FF;
-  --color-bg: #050505;
+  /* Padauk, the golden flower of Myanmar. Same values as theme.ts. */
+  --color-padauk: #ffbe0b;
+  --color-ink: #15130f;
+  --color-paper: #f7f7f4;
 }
 
 /* The shape at which world/layout.ts puts the portrait between the words. */
 @custom-variant wide (@media (min-aspect-ratio: 115/100));
-
 /* Too small a window for the chat to float beside the page: it covers the page instead. */
 @custom-variant compact {
   @media (max-width: 639px), (max-height: 559px) {
     @slot;
   }
 }
+/* Room for a project's words and video side by side. */
+@custom-variant split (@media (min-width: 700px) and (min-aspect-ratio: 115/100));
+/* Small phones, and any phone on its side. */
+@custom-variant short (@media (max-height: 640px));
 
 @layer base {
-  body {
-    @apply bg-bg text-[#e0e0e0] antialiased selection:bg-primary/30 
+  html {
+    @apply bg-ink;
   }
-}
-
-.glass {
-  @apply bg-white/[0.03] backdrop-blur-xl border border-white/10;
-}
-
-.chrome-text {
-  background: linear-gradient(to bottom, #f6f4ff 18%, #8f87b5 48%, #3a1fa8 52%, #7c4dff 66%, #f1ecff 90%);
-  background-clip: text;
-  color: transparent;
+  body {
+    @apply bg-paper text-ink antialiased selection:bg-ink selection:text-padauk;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
 }
 
 @layer components {
-  .panel {
-    @apply rounded-3xl bg-[#0b0914]/85 border border-white/10;
+  /* Headlines: the wide, heavy cut of the same typeface as the 3D letters. */
+  .display {
+    font-stretch: 112%;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    text-wrap: balance;
   }
 
-  .button-primary {
-    @apply min-h-12 px-6 inline-flex items-center gap-2.5 rounded-xl bg-primary-deep text-white font-bold transition hover:brightness-115 cursor-pointer;
+  .button-solid,
+  .button-line {
+    @apply min-h-12 px-5 inline-flex items-center justify-center gap-2.5 rounded-full font-bold transition cursor-pointer short:min-h-11 short:px-4 short:text-sm short:gap-2;
   }
-
-  .button-quiet {
-    @apply min-h-11 px-4 inline-flex items-center gap-2 rounded-xl border border-white/15 text-white/85 font-semibold transition-colors hover:text-white hover:border-white/40 cursor-pointer;
+  /* Both follow the text colour around them, so they fit every project's colours. */
+  .button-solid {
+    @apply bg-ink text-paper hover:bg-black active:scale-95;
   }
-}
-
-/* On a tall screen the text starts below the chin, wherever world/layout.ts puts it:
-   92px of menu, then 4.4 of the 6.5 x 8.6 units it fits. 6rem of that is the text's own fade-in. */
-.home-stage {
-  padding-top: calc(92px + 4.4 * min(100vw / 6.5, 100svh / 8.6) - 6rem);
-}
-
-/* As wide as the 3D words: 7.5 of the 8.6 x 4.5 units world/layout.ts fits on a wide screen. */
-@variant wide {
-  .home-stage {
-    padding-top: 59svh;
+  .button-line {
+    @apply border-2 border-current hover:bg-current/15 active:scale-95;
   }
-  .home-columns {
-    width: calc(7.5 * min(100vw / 8.6, 100svh / 4.5));
+  .on-dark .button-solid {
+    @apply bg-paper text-ink hover:bg-white;
   }
 }
 
-.tilt {
-  position: relative;
-  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-  transition: transform 0.18s ease-out;
-}
-.tilt::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.25s;
-  background: radial-gradient(circle at var(--light-x, 50%) var(--light-y, 50%), rgb(196 181 253 / 0.18), transparent 55%);
-}
-.tilt:hover::after {
-  opacity: 1;
-}
-
-/* A band of light crosses the tile. */
-.skill-tile {
-  position: relative;
-  overflow: hidden;
-}
-.skill-tile::after {
-  content: "";
-  position: absolute;
-  inset: -40%;
-  pointer-events: none;
-  background: linear-gradient(115deg, transparent 42%, rgb(196 181 253 / 0.28) 50%, transparent 58%);
-  transform: translateX(-80%);
-}
-@media (hover: hover) {
-  .skill-tile:hover {
-    border-color: var(--color-primary);
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) translateY(60px) rotateX(-14deg);
   }
-  .skill-tile:hover::after {
-    transform: translateX(80%);
-    transition: transform 0.6s ease-out;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tilt {
-    transform: none;
-  }
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #050505;
-}
-::-webkit-scrollbar-thumb {
-  background: #1a1a1a;
-  border-radius: 10px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #8b5cf6;
 }

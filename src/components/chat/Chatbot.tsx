@@ -115,22 +115,22 @@ export default function Chatbot() {
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             onAnimationComplete={() => open && focusChat()}
             style={{ transformPerspective: 1100, transformOrigin: "100% 100%" }}
-            className="fixed right-6 bottom-24 w-[25rem] h-[min(36rem,100svh-12rem)] compact:inset-x-3 compact:top-18 compact:bottom-3 compact:w-auto compact:max-w-xl compact:ml-auto compact:h-auto flex flex-col rounded-3xl bg-[#0b0914] border border-white/15 shadow-2xl shadow-violet-950/60 overflow-hidden"
+            className="fixed right-6 bottom-24 w-[25rem] h-[min(36rem,100svh-12rem)] compact:inset-x-3 compact:top-18 compact:bottom-3 compact:w-auto compact:max-w-xl compact:ml-auto compact:h-auto flex flex-col rounded-3xl bg-paper text-ink shadow-[0_24px_60px_rgb(21_19_15/0.45)] overflow-hidden"
           >
-            <header className="flex items-center gap-3 pl-5 pr-2 py-2 border-b border-white/10">
-              <Bot className="size-6 text-violet-300 shrink-0" />
-              <h2 className="mr-auto font-display font-extrabold text-lg text-white">Ask about Chit</h2>
+            <header className="flex items-center gap-3 pl-5 pr-2 py-2 bg-ink text-padauk">
+              <Bot className="size-6 shrink-0" />
+              <h2 className="mr-auto font-extrabold text-lg">Ask about Chit</h2>
               <button
                 type="button"
                 onClick={() => toggle(false)}
                 aria-label="Close chat"
-                className="size-11 grid place-items-center rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                className="size-11 grid place-items-center rounded-full hover:bg-white/15 transition-colors cursor-pointer"
               >
                 <X className="size-5" />
               </button>
             </header>
 
-            <div ref={log} role="log" aria-live="polite" tabIndex={-1} className="outline-none flex-1 overflow-y-auto overscroll-contain px-4 py-5 flex flex-col gap-3">
+            <div ref={log} role="log" data-lenis-prevent aria-live="polite" tabIndex={-1} className="outline-none flex-1 overflow-y-auto overscroll-contain px-4 py-5 flex flex-col gap-3">
               <Bubble role="model">{GREETING}</Bubble>
               {messages.map((message, i) => (
                 <Bubble key={i} role={message.role}>
@@ -143,7 +143,7 @@ export default function Chatbot() {
                     {[0, 1, 2].map((dot) => (
                       <motion.span
                         key={dot}
-                        className="size-2 rounded-full bg-violet-300"
+                        className="size-2 rounded-full bg-ink"
                         animate={{ y: [0, -5, 0] }}
                         transition={{ duration: 0.7, delay: dot * 0.12, repeat: Infinity }}
                       />
@@ -161,7 +161,7 @@ export default function Chatbot() {
                           void ask(suggestion);
                           focusChat();
                         }}
-                        className="min-h-11 px-4 rounded-full border border-violet-400/40 text-left text-sm font-semibold text-violet-200 hover:bg-violet-500/15 hover:text-white transition-colors cursor-pointer"
+                        className="min-h-11 px-4 rounded-full border-2 border-ink text-left text-sm font-bold hover:bg-padauk transition-colors cursor-pointer"
                       >
                         {suggestion}
                       </button>
@@ -171,7 +171,7 @@ export default function Chatbot() {
               )}
             </div>
 
-            <form onSubmit={handleSubmit} className="p-3 border-t border-white/10">
+            <form onSubmit={handleSubmit} className="p-3 border-t border-ink/15">
               <div className="flex gap-2">
                 {/* 16px text, or an iPhone zooms the page in. */}
                 <input
@@ -183,18 +183,18 @@ export default function Chatbot() {
                   placeholder="Ask a question"
                   autoComplete="off"
                   enterKeyHint="send"
-                  className="min-w-0 flex-1 h-12 px-4 rounded-xl bg-white/5 border border-white/15 text-base text-white placeholder:text-white/50 focus:outline-none focus:border-primary"
+                  className="min-w-0 flex-1 h-12 px-4 rounded-xl bg-white border-2 border-ink/25 text-base placeholder:text-ink/60 focus:outline-none focus:border-ink"
                 />
                 <button
                   type="submit"
                   disabled={thinking || !draft.trim()}
                   aria-label="Send"
-                  className="size-12 shrink-0 grid place-items-center rounded-xl bg-primary-deep text-white transition hover:brightness-115 disabled:opacity-40 cursor-pointer disabled:cursor-default"
+                  className="size-12 shrink-0 grid place-items-center rounded-xl bg-ink text-padauk transition hover:bg-black disabled:opacity-40 cursor-pointer disabled:cursor-default"
                 >
                   <Send className="size-5" />
                 </button>
               </div>
-              <p className="mt-2 px-1 text-xs text-white/55">Answered by Google Gemini, so it can be wrong. Please don't share private details.</p>
+              <p className="mt-2 px-1 text-xs text-ink/70">Answered by Google Gemini, so it can be wrong. Please don't share private details.</p>
             </form>
           </motion.section>
         )}
@@ -213,7 +213,7 @@ export default function Chatbot() {
         whileTap={{ scale: 0.92 }}
         style={{ transformPerspective: 500 }}
         className={cn(
-          "size-14 md:size-16 grid place-items-center rounded-full bg-gradient-to-b from-violet-400 to-primary-deep text-white border border-white/30 shadow-lg shadow-violet-700/40 cursor-pointer",
+          "size-14 md:size-16 grid place-items-center rounded-full bg-ink text-padauk border-2 border-padauk cursor-pointer",
           open && "compact:hidden",
         )}
       >
@@ -231,7 +231,7 @@ function Bubble({ role, children }: { role: Message["role"]; children: ReactNode
       transition={{ duration: 0.25, ease: "easeOut" }}
       className={cn(
         "max-w-[88%] px-4 py-2.5 rounded-2xl leading-relaxed text-[0.9375rem] flex flex-col gap-1.5 [overflow-wrap:anywhere]",
-        role === "user" ? "self-end rounded-br-md bg-primary-deep text-white" : "self-start rounded-bl-md bg-white/[0.07] text-white/85",
+        role === "user" ? "self-end rounded-br-md bg-padauk" : "self-start rounded-bl-md bg-white",
       )}
     >
       {children}

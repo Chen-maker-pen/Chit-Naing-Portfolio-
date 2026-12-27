@@ -13,7 +13,7 @@ interface IntroOverlayProps {
   onSkip: () => void;
 }
 
-/** The buttons over the intro. The animation itself is in world/HomeSet. */
+/** The buttons over the intro. The animation itself is in world/HeroScene. */
 export default function IntroOverlay({ phase, onStart, onSkip }: IntroOverlayProps) {
   // The intro waits for a press: browsers keep a page silent until there has been one.
   const enterWithSound = () => {
@@ -38,7 +38,7 @@ export default function IntroOverlay({ phase, onStart, onSkip }: IntroOverlayPro
       role="dialog"
       aria-modal="true"
       aria-label="Intro: Chit Naing, Software Engineer"
-      className="fixed inset-0 z-[100] select-none"
+      className="fixed inset-0 z-[100] select-none text-ink"
       exit={{ opacity: 0, pointerEvents: "none" }}
       transition={{ duration: 0.4 }}
     >
@@ -47,22 +47,22 @@ export default function IntroOverlay({ phase, onStart, onSkip }: IntroOverlayPro
           <motion.img
             src="/logos/cn-mark-white.png"
             alt=""
-            className="h-16 w-auto"
+            className="h-20 w-auto brightness-0"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
           />
-          <button type="button" autoFocus onClick={enterWithSound} className="button-primary hover:scale-105 focus-visible:ring-2 ring-white">
+          <button type="button" autoFocus onClick={enterWithSound} className="button-solid text-lg hover:scale-105">
             <Volume2 className="size-5" />
             Enter with sound
           </button>
-          <button type="button" data-sound-toggle onClick={enterSilently} className="button-quiet border-transparent">
+          <button type="button" data-sound-toggle onClick={enterSilently} className="button hover:bg-ink/10">
             Enter without sound
           </button>
         </div>
       )}
 
-      {phase === "playing" && <SoundToggle className="absolute top-5 left-5 bg-bg/60 border border-white/15" />}
-      <button type="button" onClick={onSkip} className="button-quiet absolute top-5 right-5 bg-bg/60">
+      {phase === "playing" && <SoundToggle className="absolute top-5 left-5" />}
+      <button type="button" onClick={onSkip} className="button absolute top-4 right-4 hover:bg-ink/10">
         Skip intro
       </button>
     </motion.div>
