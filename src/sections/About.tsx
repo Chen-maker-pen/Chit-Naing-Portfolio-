@@ -6,7 +6,7 @@ import { education, experience, fields, profile, services } from "../data/profil
 import { REDUCED_MOTION, useScrollStyle } from "../lib/motion";
 
 const STATEMENT =
-  "I'm a software engineering student who builds full-stack web and mobile apps, connects them to AI models such as Claude and Gemini, and makes 3D scenes in Three.js and Blender.";
+  "I'm a software engineering student specialising in full-stack web and mobile development, 3D games and AI engineering.";
 
 export default function About() {
   return (
@@ -84,7 +84,7 @@ function Word({ progress, from, to, children }: { progress: MotionValue<number>;
   const opacity = useScrollStyle(progress, [from, Math.min(1, to)], [0.16, 1]);
   return (
     <>
-      <motion.span style={REDUCED_MOTION ? undefined : { opacity }}>{children}</motion.span>{" "}
+      <motion.span className="whitespace-nowrap" style={REDUCED_MOTION ? undefined : { opacity }}>{children}</motion.span>{" "}
     </>
   );
 }
